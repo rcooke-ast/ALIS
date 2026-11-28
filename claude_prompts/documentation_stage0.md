@@ -100,6 +100,12 @@ first fit runs from the command line (DQ2.3).*
 request into `alis_v2`. "The tools", "How each stage runs", Stage 5's review and
 "After the documentation" follow.*
 
+*Stage 2's Prompt 1 (2026-11-28) applied RJC's responses to DQ2.1–DQ2.3, each the
+lean (a). Stage 2's tasks 1, 7 and 8 below, Stage 5's release, and "After the
+documentation" follow: a clone for the install, the PyPI question at the release,
+the tags `v2.0.0` for the Help link, and Your first fit's project run from the
+command line.*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)
@@ -765,8 +771,9 @@ menu item and dialog described.
 **Tasks:**
 1. **Introduction and Installing.**
    - The Introduction's figure comes from `examples/metal_line_abs`.
-   - Installing is rewritten from `pyproject.toml`: the extras, CUDA, `linetools`, and
-     the check with an example.
+   - Installing is rewritten from `pyproject.toml`: a clone of the repository and
+     `pip install ".[gui]"` (`documentation_stage2.md`, DQ2.1 (a)), the extras, CUDA,
+     `linetools`, and the check with an example.
    - `doc/installing.rst` is removed.
 2. **`screenshots.py`:** the script, the folder of screenshots, and a test that every
    image a page uses exists and is one the script names.
@@ -779,11 +786,13 @@ menu item and dialog described.
 6. **Earlier fits and several spectra.** Load snips… describes a snip by its columns
    and its file name, as the dashboard's texts do after Stage 1.
 7. **Your first fit.** `examples/metal_line_abs` in the dashboard (New project…, the
-   Data, Regions, Components and Fit tabs, then a figure), then from the command line
-   (`run_alis fit_spectra.mod`). Its numbers come from a fresh run.
+   Data, Regions, Components and Fit tabs, then a figure), then from the command line,
+   on the project the GUI saved (`run_alis first_fit.model`; DQ2.3 (a)). Its numbers
+   come from a fresh run.
 8. **Help → ALIS documentation** (DQ.12):
    - The action opens the page of the tab in view (and the sub-tab of Fit), on the
-     documentation of the installed version (`latest` for a development version).
+     documentation of the installed version (`latest` for a development version,
+     `v2.0.0` for release 2.0.0; DQ2.2 (a)).
    - The map from tabs to pages lives in `alis/dashboard/` and is tested there; the
      action has a `gui` test.
    - Keyboard shortcuts keeps F1.
@@ -908,7 +917,11 @@ written where every later stage reads it.
    - Every text a user sees says "GUI" and "Ryan Cooke", never "dashboard" or "RJC"
      (`documentation_stage1.md`, DQ1.2 and DQ1.3).
 7. **Before the release:** linkcheck, the screenshots made again, and a final pass of
-   the whole site against "How the pages are written".
+   the whole site against "How the pages are written". RJC decides whether ALIS goes
+   on PyPI, and under which name, since `alis` there is another project's
+   (`documentation_stage2.md`, DQ2.1). If it does, Installing gains the line, and
+   the two messages that name the extras (`scripts/dashboard.py`, `gpu.py`) take
+   the name.
 8. **The review** of the whole site, on its pull request's preview.
 9. **The close.**
 
@@ -929,7 +942,9 @@ written where every later stage reads it.
   updates the pages its changes touch (DQ.10's response).
 - **At the merge** of `alis_v2` into `master`, RJC sets readthedocs to build `master`
   as `latest`, each release tag as its own version, and `stable` as the newest
-  release (DQ.6). `alis_v2`'s hidden version is then deactivated, as is any stage's
+  release (DQ.6). The tags are `v` and the version (`v2.0.0`), which the GUI's Help
+  link opens (`documentation_stage2.md`, DQ2.2 (a)). An automation rule on
+  readthedocs activates each new tag of that form. `alis_v2`'s hidden version is then deactivated, as is any stage's
   version still active.
 
 ## Skills to use

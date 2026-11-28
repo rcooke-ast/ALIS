@@ -341,6 +341,13 @@ ACTIONS = (
     ),
     # Help
     Action(
+        "help.documentation",
+        "ALIS documentation",
+        "Help",
+        "",
+        "Open the documentation's page for what is in view, in your web browser",
+    ),
+    Action(
         "help.shortcuts",
         "Keyboard shortcuts",
         "Help",

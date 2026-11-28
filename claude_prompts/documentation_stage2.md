@@ -49,6 +49,42 @@ as one hidden version, and this stage as a preview of its pull request into
 `alis_v2` (DQ.8's note). "RJC first", the review (2.10) and the close (2.11)
 follow.*
 
+*Prompt 1 (2026-11-28) applied RJC's responses, each the lean (a), and is logged in
+`logs/documentation_stage2_log.md`:*
+- *DQ2.1: ALIS is installed from a clone of the repository, with `pip install
+  ".[gui]"`. Whether it goes on PyPI, and under which name, is settled before the
+  release (Stage 5).*
+- *DQ2.2: the Help link opens the installed version's pages: `latest` for a
+  development version, and `v2.0.0` for release 2.0.0, the tags' form confirmed.*
+- *DQ2.3: Your first fit's command-line half runs the project that the GUI saved.*
+
+*Reading the design again against the code and a scratch build changed two
+details:*
+- *The images need no `html_static_path`. Sphinx's `{image}` copies each image once,
+  to the site's `_images/`. A static path would put a second copy in `_static/`.*
+- *The completeness test looks for a tab's actions on that tab's page. A menu's
+  actions may be on any page of the GUI.*
+
+*Installing's check clones the stage's branch, since `master` holds v1 until the
+merge. No query is open, and no code was changed.*
+
+*Prompt 2 (2026-11-28) built Tasks 2.1–2.10, logged in
+`logs/documentation_stage2_log.md`:*
+- *the Help link, with its tests;*
+- *`screenshots.py`, which makes 20 images and `first_fit.json`;*
+- *the ten pages, and the completeness test;*
+- *the review page.*
+
+*Changes from the design, each logged:*
+- *Four of the images that the design named are not made: the page uses another
+  image of the same view. `add-spectrum.png` is new.*
+- *The images show `/Users/me/fits` and `my-computer`, not the temporary folder or
+  this computer's name.*
+- *One test more: every image the script makes is used.*
+
+*Task 2.11 waits for RJC's comments on the review page, and for CI and the preview
+after the push.*
+
 ## RJC first
 
 readthedocs builds `alis_v2` as one hidden version, and each stage as a preview of
@@ -63,6 +99,9 @@ Before Task 2.1:
    builds a preview of it on every push, at the address that the pull request's
    check links, usually
    `https://alis-fitting--<number>.org.readthedocs.build/en/<number>/`.
+
+*(Done: the branch's first commit is deb160c; the pull request is #19, and its
+preview, at `https://alis-fitting--19.org.readthedocs.build/en/19/`, built deb160c.)*
 
 `alis_v2_doc_stage1`'s hidden version can be deactivated. Only Stage 1's review page
 links to it, and that review is closed.
@@ -128,7 +167,17 @@ A key is written as the Keyboard shortcuts sheet shows it on Linux and Windows
 
 **`user/start/installing.md` — Installing.**
 - Python 3.13 or newer.
-- The install, as DQ2.1 decides.
+- **The install** (DQ2.1 (a)):
+
+  ```
+  git clone https://github.com/rcooke-ast/ALIS.git
+  cd ALIS
+  pip install ".[gui]"
+  ```
+
+  It adds `gpu` (`".[gui,gpu]"`) for GPUs. The clone brings the examples, which Your
+  first fit uses. One sentence says that ALIS is not on PyPI, where the package
+  called `alis` is another project's.
 - The extras, as a table:
   - `gui` for the GUI (PySide6, qtpy and pyqtgraph);
   - `gpu` for GPUs (numba). The CUDA toolkit comes from the computer's own driver,
@@ -137,9 +186,10 @@ A key is written as the Keyboard shortcuts sheet shows it on Linux and Windows
   `linetools`, for the `lsf` function, is installed on its own.
 - The developers' extras (`dev`, `gui-test`, `docs`) are named once, with a link to
   the Developer guide.
-- Checking the install: `alis` opens the start page, and `run_alis` fits the example
-  that Your first fit uses.
-- Updating, as DQ2.1 decides.
+- Checking the install: `alis` opens the start page, and `run_alis fit_spectra.mod`,
+  run in the clone's `examples/metal_line_abs/model/`, fits the example that Your
+  first fit uses.
+- Updating: `git pull` in the clone, then the same `pip install`.
 - Written from `pyproject.toml`. `doc/installing.rst`, which describes v1, is removed.
   The v1.0 manual's `install.tex` links to that file on `master`, and is left as it
   is (DQ.11).
@@ -147,8 +197,8 @@ A key is written as the Keyboard shortcuts sheet shows it on Linux and Windows
 **`user/start/first-fit.md` — Your first fit.** `examples/metal_line_abs`, a spectrum
 of O I 1302 and Si II 1304, from its spectrum to its result:
 - **In the GUI:**
-  1. New project…, then Add a spectrum (ascii) with `OI_SiII.dat`, and its
-     resolution;
+  1. New project…, then Add a spectrum (ascii) with `OI_SiII.dat`, from the clone's
+     `examples/metal_line_abs/data/`, and its resolution;
   2. the Data tab: the redshift (0);
   3. the Regions tab: a snip for each line, and the continuum;
   4. the Components tab: a component for each ion;
@@ -158,7 +208,16 @@ of O I 1302 and Si II 1304, from its spectrum to its result:
   7. Save.
 
   Each step links to its tab's page.
-- **From the command line:** as DQ2.3 decides.
+- **From the command line** (DQ2.3 (a)): the same fit, run on the project the GUI
+  saved:
+  - `run_alis first_fit.model`, which fits the project and puts the run back into
+    it, in place of its latest run. It gives the same numbers, and the Fit tab then
+    lists the run as one made from the command line;
+  - `run_alis --extract first_fit.model`, which writes the project out as plain
+    files, the model file among them, with a link to The model file and to Running
+    from the command line.
+
+  The example's own `fit_spectra.mod` is for the Examples page (Stage 5).
 - Its numbers come from `screenshots.py`'s run of these steps, which writes them to
   `first_fit.json`. A test checks that the page quotes each of them (2.8).
 - *Images:* `first-fit-new-project.png`, `first-fit-regions.png`,
@@ -315,7 +374,10 @@ images alone.
 - **The window's title bar is drawn by the operating system,** so an off-screen grab
   cannot show it. No page needs it.
 
-**`conf.py`:** `html_static_path = ["_static"]`.
+**`conf.py`** keeps no `html_static_path`. Sphinx's `{image}` copies each image it
+names to the site's `_images/`, once (checked in a scratch build, Prompt 1). A static
+path would copy the whole folder a second time, to `_static/`. Its comment ("No
+`html_static_path` until Stage 2 has screenshots") then says why there is none.
 
 **On a page,** an image is a MyST `{image}` with its `:alt:` text, at
 `/_static/screenshots/<name>.png`.
@@ -335,7 +397,9 @@ images alone.
   page;
 - `SECTIONS`, the Fit tab's sub-tabs to their anchors on its page: Inspect to
   `inspect`, Results to `results`, Compare to `compare`;
-- `version_slug(version)`, the version of the site, as DQ2.2 decides;
+- `version_slug(version)`, the version of the site (DQ2.2 (a)): `latest` for a
+  development version (`.dev` in its number), and otherwise `v` and the version
+  (`v2.0.0`), the form of the release tags;
 - `url(tab=None, subtab=None, version=alis.__version__)`, the address to open.
 
 **`actions.py`:** the action `help.documentation`, "ALIS documentation", first in the
@@ -372,9 +436,14 @@ your web browser". It has no key: F1 stays Keyboard shortcuts. The actions becom
 
 In `tests/test_docs.py`, read with `ast` and Python alone (no Qt), so that it runs in
 the `unit` batch:
-- **Every action** of `actions.ACTIONS` is named, by its text, on a page under
-  `user/gui/` or on Your first fit. Cut, Copy, Paste and Select all are exempt: they
-  are the standard ones of every program.
+- **Every action** of `actions.ACTIONS` is named by its text:
+  - an action of a tab (`actions.TAB_GROUPS`: the Data, Regions, Components and Fit
+    tabs' buttons and keys) on that tab's page;
+  - an action of a menu or of the `.mod` panel on any page under `user/gui/`, or on
+    Your first fit.
+
+  Cut, Copy, Paste and Select all are exempt: they are the standard ones of every
+  program.
 - **Every dialog:**
   - each class of `alis/dashboard/qt/` that derives from `QDialog` (directly, or
     through another dialog class there) is in the test's `DIALOGS`, as is the
@@ -390,7 +459,8 @@ the `unit` batch:
   The window's message boxes (`window.ask`, `window.tell`) are questions in passing,
   not dialogs, and are not counted.
 - **Check:** a scratch copy with an action added to `ACTIONS`, a dialog class added,
-  or a dialog's title changed fails the test.
+  or a dialog's title changed fails the test, and so does one with a tab's action
+  named on another tab's page alone.
 
 ### What stays as it is
 
@@ -401,8 +471,9 @@ the `unit` batch:
 - ALIS's messages (DQ.15). Two of them say `pip install "alis[gui]"`
   (`scripts/dashboard.py`) and `pip install 'alis[gpu]'` (`gpu.py`). With ALIS
   installed, pip reads those extras from the installed ALIS and fetches nothing
-  named `alis` from PyPI (checked with `pip install --dry-run "alis[gui]"`). They are
-  right, unless DQ2.1 chooses (c).
+  named `alis` from PyPI (checked with `pip install --dry-run "alis[gui]"`). So they
+  are right for an ALIS installed from a clone (DQ2.1 (a)). If ALIS goes on PyPI
+  under another name at the release, they change then.
 
 ## Tasks
 
@@ -430,7 +501,8 @@ the `unit` batch:
   - with `gui-dev`, headless: the Help menu lists ALIS documentation, Keyboard
     shortcuts and About ALIS; on each tab and sub-tab, the action asks to open the
     address of its page (`open_url` replaced, so that no browser opens);
-  - the address of a development version, and of a release, as DQ2.2 decides;
+  - a development version (`2.0.0.dev0`) opens `…/en/latest/…`, and a release
+    (`2.0.0`) opens `…/en/v2.0.0/…` (DQ2.2 (a));
   - `test_gui_by_name.py` passes;
   - the `unit` and `gui` batches pass, also under CI's versions, with the new tests
     added and no other change in their counts.
@@ -441,7 +513,7 @@ DQ.7).**
 - The script of "`doc/source/screenshots.py`" above, with its helpers and the run of
   Your first fit. In this task it makes `first_fit.json` and the Introduction's
   figure. Each page task adds its own images.
-- `conf.py`'s `html_static_path`; the images' test.
+- `conf.py`'s comment on static files, and the images' test.
 - **Check:**
   - the script runs from a fresh clone's tree, off-screen, and writes every file of
     `SHOTS`. Run again, it writes the same images: same size, and the same pixels
@@ -454,8 +526,9 @@ DQ.7).**
 `installing.md`; `doc/installing.rst` removed; DQ2.1).**
 - The two pages of "The pages" above.
 - **Check:**
-  - every command on Installing is run in a fresh scratch venv: the install, `alis
-    --help`, and the example's fit;
+  - every command on Installing is run in a fresh scratch venv: the clone, the
+    install, `alis --help`, and the example's fit. The clone is taken from the local
+    repository at the stage's branch, since `master` holds v1 until the merge;
   - the extras' table matches `pyproject.toml`;
   - nothing else links to `doc/installing.rst` (`git grep`), apart from the v1.0
     manual (`install.tex`).
@@ -494,8 +567,8 @@ DQ2.3).**
 - **Check:**
   - the steps, followed in the window with `gui-dev` from the shipped spectrum, give
     the page's numbers;
-  - the command-line half, run as the page says, gives them too (DQ2.3 (a)), or the
-    example's own numbers (DQ2.3 (b));
+  - the command-line half, run as the page says on the project the steps saved,
+    gives them too (DQ2.3 (a)), and `--extract` writes the files the page names;
   - the test fails on a scratch copy with one number changed.
 
 **2.9 — The completeness test (`tests/test_docs.py`).**
@@ -567,7 +640,8 @@ RJC then merges the pull request into `alis_v2`. Stage 3's first prompt checks t
 ## Queries
 
 *Raised by Claude with this draft (2026-11-27, Documentation Stage 1's Task 1.9).
-Each gives Claude's lean.*
+Each gives Claude's lean. Prompt 1 (2026-11-28) applied RJC's responses, noted
+under each. No query is open.*
 
 **DQ2.1 — How a user installs ALIS.** Installing must give a command that works.
 Three facts shape it:
@@ -598,6 +672,20 @@ Your first fit and the Examples page use, and it needs no change to ALIS. PyPI's
 can be settled at the release, when there is a version to publish. If RJC chooses
 (c) then, Installing gains one line.
 
+**Response:** I agree with the lean, option (a).
+
+*Applied (Prompt 1):*
+- *Installing gives the clone and `pip install ".[gui]"` (`".[gui,gpu]"` for GPUs),
+  and updating as `git pull` with the same `pip install`. Its check runs
+  `fit_spectra.mod` from the clone's example, and one sentence says that the `alis`
+  on PyPI is another project's.*
+- *Your first fit reads its spectrum from the clone.*
+- *Installing's check clones the stage's branch from the local repository, since
+  `master` holds v1 until the merge.*
+- *The GUI's two messages that name the extras stay as they are.*
+- *`documentation_stage0.md`'s Stage 5 gains the PyPI question for the release:
+  whether ALIS goes there, and under which name.*
+
 **DQ2.2 — Which version's pages the Help link opens.** ALIS's version is
 `2.0.0.dev0` now. readthedocs builds `latest` from `master`, and a version for each
 release tag once it is activated (DQ.6).
@@ -620,6 +708,15 @@ My lean: (a). The page then describes the GUI the user has, and the pages' addre
 never change from one version to the next (Stage 1). If (a), please confirm the
 tags' form, `v2.0.0`. The only tag now is `Release`.
 
+**Response:** I agree with the lean, option (a). The tags' form is confirmed as `v2.0.0`.
+
+*Applied (Prompt 1):*
+- *`helpdocs.version_slug` gives `latest` for a version with `.dev` in its number,
+  and `v` and the version otherwise.*
+- *Task 2.1's check names both addresses.*
+- *`documentation_stage0.md`'s "After the documentation" gives the tags' form, and
+  readthedocs' automation rule that activates each new tag.*
+
 **DQ2.3 — Your first fit from the command line.** The plan has the page's second
 half run the example's own model, `run_alis fit_spectra.mod`. That model is written
 by hand: one fit range over both lines, the b-values tied by a label, and its own
@@ -638,6 +735,17 @@ My lean: (a). One fit, start to finish, is easier to follow for a new user, and 
 needs only the spectrum. With (b), the reader has two fits and two sets of numbers
 on their first page.
 
+**Response:** I agree with the lean, option (a).
+
+*Applied (Prompt 1):*
+- *Your first fit's second half is `run_alis first_fit.model`, then `run_alis
+  --extract first_fit.model`, with links to The model file and Running from the
+  command line.*
+- *Task 2.8's check runs both on the project the steps saved.*
+- *`documentation_stage0.md`'s Stage 2 follows.*
+
 ## Prompts
 
 > RJC will be responsible for writing this section.
+1. Please read my responses to your queries, the ALIS code base, and the dashboard development (their design documents and logs) and the documentation prepared so far (their design documents and logs). If anything is unclear, ask in the Queries section, and I will respond; when everything is clear, please update this document to reflect any changes to the design document based on my responses. Please let me know when you are ready to proceed with the next steps of the documentation development in this stage.
+2. Please execute the tasks in order. There is no need to stop between tasks unless you encounter an issue that requires clarification (in which case, please ask the question in the Queries section) or if the context reaches 75% or more.

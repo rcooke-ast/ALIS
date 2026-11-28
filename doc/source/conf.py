@@ -64,3 +64,6 @@ html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
 # not on the site
 html_copy_source = False
 html_show_sourcelink = False
+# The pages' images (_static/screenshots/, made by screenshots.py) reach the site
+# through their {image} directives, which copy each to _images/ once; a static path
+# would copy the whole folder a second time

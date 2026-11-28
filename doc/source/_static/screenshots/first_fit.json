@@ -1,0 +1,22 @@
+{
+  "project": "first_fit.model",
+  "statistics": {
+    "χ²": "358.7442 (initial 366.5167)",
+    "Degrees of freedom": "363",
+    "χ²ν": "0.9883"
+  },
+  "rows": {
+    "O I a1 log N": [
+      "13.984",
+      "± 0.015"
+    ],
+    "Si II a1 log N": [
+      "13.044",
+      "± 0.049"
+    ],
+    "O I a1 b": [
+      "5.09",
+      "± 0.37"
+    ]
+  }
+}

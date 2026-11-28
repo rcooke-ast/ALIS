@@ -20,6 +20,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `CITATION.cff`: how to cite ALIS (Cooke et al. 2014, ApJ, 781, 31), which GitHub
   offers as "Cite this repository"; the documentation's About ALIS page gives the
   same citation, with the licence and acknowledgements (Documentation Stage 1).
+- Help → ALIS documentation, in the GUI: opens the documentation's page for the tab
+  in view (for the Fit tab, the section of its sub-tab), or The GUI at a glance from
+  the start page, in the web browser. A development version opens the `latest`
+  pages, and a release its own (`v2.0.0`). `alis/dashboard/helpdocs.py` maps each
+  tab to its page, and a test checks each page against the site's
+  (Documentation Stage 2).
+- The documentation's Getting started (Introduction, Installing, Your first fit) and
+  its seven pages of the GUI, written in full. Their images are drawn by
+  `doc/source/screenshots.py`, from the shipped example and the tests' synthetic
+  fits, and committed; `tests/test_docs.py` checks that every image a page uses is
+  one it makes, that Your first fit quotes the numbers of its run, and that every
+  menu item, tab button and dialog of the GUI is named on a page (Documentation
+  Stage 2).
 - A `.mod.out` records the sub-pixels per pixel its fit used, `nsubpixel=N` on each
   data line (as `bufferpix` records its pixels), and ALIS uses a data line's
   `nsubpixel=N` as given. ALIS works the sub-pixels out from the starting values,
@@ -408,6 +421,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `alis/data/atomic.dat`, the atomic table only it read: the GUI (`alis`) does what
   it did. Snips that it saved still load, with their fit ranges, through Load
   snips… (Documentation Stage 1).
+- `doc/installing.rst`, which described installing ALIS v1; the documentation's
+  Installing page replaces it (Documentation Stage 2).
 - `run warn_subpix` and its warning of a snip on more sub-pixels per pixel than it
   (100): too many sub-pixels are not a problem, and ALIS warns only where a profile
   has too few. A model that sets it is refused, with a message saying so.
