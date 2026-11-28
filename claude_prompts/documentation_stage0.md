@@ -106,6 +106,16 @@ documentation" follow: a clone for the install, the PyPI question at the release
 the tags `v2.0.0` for the Help link, and Your first fit's project run from the
 command line.*
 
+*Stage 2 closed on 2026-11-28 (its Task 2.11), and Stage 3's document,
+`documentation_stage3.md`, was written from this plan. It changes the plan's Stage 3
+in two ways:*
+- *the tests come first, so that each page is checked as it is written;*
+- *a third test checks that every data-line keyword and column is described on The
+  model file. WF's table lacks three of the sixteen keywords.*
+
+*Its queries ask which whole model opens The model file (DQ3.1), and what happens to
+`iterate model`, which cannot run on Python 3 (DQ3.2).*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)

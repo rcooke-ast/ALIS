@@ -364,3 +364,106 @@ after Task 2.1, so its `gui` batch (346) stands until the close runs it again.
 
 Task 2.11 waits for RJC's comments on the review page, and for CI and the preview
 after RJC's push.
+
+## Prompt 3 (2026-11-28): Task 2.11, the close
+
+RJC committed Tasks 2.1–2.10 (82fa342, "stage 2 review point") and pushed. Prompt 3:
+"I've pushed all of the changes, and everything looks good, so let's continue with
+the next tasks in this stage of development." The review page has no comment
+threads.
+
+### Task 2.11 — The close
+
+**The stage's checks**, at 82fa342:
+- **The site builds with no warning**, here (`sphinx-build -W --keep-going`, in the
+  scratch venv with the `docs` extra, from a `git archive` of 82fa342) and on the
+  pull request's preview (readthedocs build 36232542 of #19, at 82fa342,
+  `-W --keep-going`: "build succeeded"). The build's `_images/` holds the 20 images
+  once (1.7 MB).
+- **On the preview**, the ten pages answer (HTTP 200), and between them they show all
+  20 images.
+- **The ten pages have no `% Written in:` line.** The other 26 pages: the front page
+  and About ALIS were written in Stage 1, and the 24 others keep theirs (Stage 3: 5,
+  Stage 4: 9, Stage 5: 10). Task 2.11's "the other 26 keep theirs" counted those
+  two, which never had one.
+- **Every tab and sub-tab has its page and its Help link:** the `gui` test walks
+  `actions.TABS` and the Fit tab's own sub-tabs, and each opens its page's address.
+- **The images are made by `screenshots.py` alone,** from `examples/metal_line_abs`
+  and the tests' synthetic fits (`dashboard_fits`, `dashboard_qt_helpers`): it reads
+  nothing under `context/`, and `test_docs.py`'s tests of the folder pass.
+- **The completeness test passes**, and so does the test that Your first fit quotes
+  `first_fit.json`'s numbers.
+- **No text a user sees says "dashboard" or "RJC":** `test_docs.py`,
+  `test_gui_by_name.py` and `test_dashboard_helpdocs.py` pass (69).
+- **The batches**, on a snapshot of 82fa342: `unit` 2543 passed, 119 skipped (2 min
+  7 s); `gui` 346 passed (11 min 40 s). These are Tasks 2.1 and 2.9's counts.
+
+**Found, and fixed (in the check, not in ALIS):** the first run of the batches gave
+`unit` 2161 passed and 224 skipped, and `gui` 302 passed and 44 skipped. The
+snapshot was the cause: `git archive` writes `context/voigt_gpu/` (tracked) as a
+real `context/` folder, so the link to the repository's `context/` landed inside it,
+as `context/context`, and every test over the `context/` fits dropped out
+(`test_bundle.py` collected 70 in place of 107, for example). With the folder
+replaced by the link, `pytest -m unit --co` collects 2662, and the batches give the
+counts above. The repository's own `context/` holds a link of the same kind,
+`context/context` (untracked, made on 2026-11-25), which RJC may delete.
+
+**CI**, at 82fa342: every job passed in both runs, the push's (46166715321) and the
+pull request's (46166718935). `lint` and `docs` under a minute; `unit` 2–3 min;
+`examples` 4–10 min; `gui` 23–27 min on macOS, and 27 min (push) and 50 min (pull
+request) on Ubuntu.
+
+**The stage's counts:**
+- **Pages:** ten written in full (6,667 words; Fit the longest, at 1,248): the three
+  of Getting started and the GUI's seven. With Stage 1's two, 12 of the 36 are
+  written.
+- **Images:** 20 PNGs and `first_fit.json`, 1.73 MB in all (1,728,631 bytes), made by
+  `screenshots.py` in 82 s. The design planned 23 images and about 3 MB.
+- **ALIS:** `alis/dashboard/helpdocs.py` (new, no Qt); the action
+  `help.documentation` (the actions are now 69); `do_help_documentation` and
+  `open_url` in `qt/window.py`. `doc/installing.rst` removed.
+- **Tests:** `test_docs.py` 56 (Stage 1's close: 47); `test_dashboard_helpdocs.py`
+  10 and `test_dashboard_qt_helpdocs.py` 4 are new; `test_dashboard_actions.py`
+  reads the Help menu's three items.
+- **Batches:** `unit` 2543 passed, 119 skipped (Stage 1's close: 2524); `gui` 346
+  (342). Under CI's versions, at Task 2.1: `unit` 2525 passed, 129 skipped; `gui`
+  346.
+
+### Documentation Stage 3's document
+
+`claude_prompts/documentation_stage3.md`, written from `documentation_stage0.md`'s
+Stage 3, this log and 82fa342:
+- **What it builds:**
+  - The model file, Running from the command line, Synthetic data and simulations,
+    Atomic data, and Troubleshooting;
+  - four tests in `test_docs.py`: every `alis` block is read by ALIS's loaders (as
+    the GUI's full check runs them, with the data in memory), every `alis-message`
+    quote is in one `msgs.error` or `msgs.warn` call, every data-line keyword and
+    column is on The model file, and no page names a `context/` fit;
+  - WF as a pointer, and the three comments of `validate.py` and `preflight.py`
+    citing the site's pages by their sources.
+- **Two changes to the plan:** the tests come first (3.1), and the test of the
+  data-line keywords is new.
+- **Found while drafting:**
+  - WF §2.2 lacks three of the sixteen data-line keywords (`bufferpix`,
+    `systematics`, `systmodule`) and four of the ten columns;
+  - WF §6.2's `sim newstart` is on by default, and the restarts are `sim perturb`;
+  - WF §10 calls `atomic.ecsv` a VOTable with `nrows`;
+  - **`iterate model` cannot run on Python 3.** It imports `ihooks`, a module of
+    Python 2. On a scratch copy of `metal_line_abs`, `--set 'iterate model
+    itermod.py,itermod'` stopped with "Cannot iterate model without 'ihooks' module
+    installed", and the module alone stopped sooner, with "You can only pass two
+    arguments …", since the value is then a string.
+- **Its queries, each with a lean:**
+  - DQ3.1, the whole model that opens The model file (lean:
+    `metal_line_abs/model/fit_spectra.mod`, included from `examples/`);
+  - DQ3.2, `iterate model` (lean: a note on the page, and the fix joins dashboard
+    Stage 15's item 14, which it meets).
+
+**Also changed:** `documentation_stage0.md` (a header note on Stage 2's close and
+Stage 3's document), `deferred_work.md` §1.2 ("Planned"), and this stage's document
+(a header note).
+
+Documentation Stage 2 is closed. RJC merges pull request #19 into `alis_v2`; Stage 3
+waits for RJC's answers to DQ3.1 and DQ3.2, and for its branch,
+`alis_v2_doc_stage3`, with its pull request.

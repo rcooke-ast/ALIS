@@ -85,6 +85,16 @@ merge. No query is open, and no code was changed.*
 *Task 2.11 waits for RJC's comments on the review page, and for CI and the preview
 after the push.*
 
+*Prompt 3 (2026-11-28) closed the stage (Task 2.11), logged in
+`logs/documentation_stage2_log.md`. RJC's review had no comments. At 82fa342:*
+- *the site builds with no warning, here and on the preview;*
+- *every check of the close passes;*
+- *the batches give `unit` 2543 passed, 119 skipped, and `gui` 346;*
+- *CI passes on every job.*
+
+*Documentation Stage 3's document, `documentation_stage3.md`, is written, with DQ3.1
+and DQ3.2. RJC then merges pull request #19 into `alis_v2`.*
+
 ## RJC first
 
 readthedocs builds `alis_v2` as one hidden version, and each stage as a preview of
@@ -749,3 +759,4 @@ on their first page.
 > RJC will be responsible for writing this section.
 1. Please read my responses to your queries, the ALIS code base, and the dashboard development (their design documents and logs) and the documentation prepared so far (their design documents and logs). If anything is unclear, ask in the Queries section, and I will respond; when everything is clear, please update this document to reflect any changes to the design document based on my responses. Please let me know when you are ready to proceed with the next steps of the documentation development in this stage.
 2. Please execute the tasks in order. There is no need to stop between tasks unless you encounter an issue that requires clarification (in which case, please ask the question in the Queries section) or if the context reaches 75% or more.
+3. I've pushed all of the changes, and everything looks good, so let's continue with the next tasks in this stage of development. If anything is unclear, please ask in the Queries section and I will respond.

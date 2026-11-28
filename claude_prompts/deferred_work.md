@@ -162,9 +162,10 @@ correctness first, then what users need next, then effort; RJC orders the work.
   meantime.
 - **Planned:** in `documentation_stage0.md` (D87), Documentation Stages 1–5. The
   plan's queries (DQ.1–DQ.19) are answered. Documentation Stage 1 (the skeleton)
-  closed on 2026-11-27. Stage 2 (`documentation_stage2.md`, Getting started and the
-  GUI) has its queries answered (2026-11-28), and is built on the branch
-  `alis_v2_doc_stage2`, previewed through its pull request into `alis_v2`.
+  closed on 2026-11-27, and Stage 2 (`documentation_stage2.md`, Getting started and
+  the GUI) on 2026-11-28. Stage 3 (`documentation_stage3.md`, Fitting with ALIS)
+  waits for the answers to its queries, DQ3.1 and DQ3.2. Each stage is built on its
+  own branch, previewed through its pull request into `alis_v2`.
   `CONTRIBUTING.md` is in Documentation Stage 5.
 
 ### 1.3 YAML/TOML model files (Stage 5.1)
