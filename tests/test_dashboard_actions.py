@@ -86,7 +86,8 @@ def test_the_menus_of_the_design():
     ]
     assert [a.shortcut for a in A.in_menu("Fit")][:2] == ["Ctrl+R", "Ctrl+Shift+R"]
     assert not any(a.later for a in A.in_menu("Fit"))
-    assert titles["Help"] == ["Keyboard shortcuts", "About ALIS"]
+    # ALIS documentation (Documentation Stage 2, DQ.12)
+    assert titles["Help"] == ["ALIS documentation", "Keyboard shortcuts", "About ALIS"]
 
 
 def test_the_toolbar_of_the_mockups():
