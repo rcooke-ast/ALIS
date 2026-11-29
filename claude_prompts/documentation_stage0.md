@@ -116,6 +116,20 @@ in two ways:*
 *Its queries ask which whole model opens The model file (DQ3.1), and what happens to
 `iterate model`, which cannot run on Python 3 (DQ3.2).*
 
+*Stage 3's Prompt 1 (2026-11-28) applied RJC's responses: The model file opens with
+`metal_line_abs`'s `fit_spectra.mod` (DQ3.1 (a)), and `iterate model` is removed
+from ALIS (DQ3.2), in a new first task. The Settings list below and Stage 3 follow.
+Stage 3 asks two more queries of the same kind: a systematics module of the user's
+own, which cannot run either (DQ3.3), and three settings that ALIS never reads
+(DQ3.4).*
+
+*Stage 3's Prompt 2 (2026-11-28) applied RJC's responses to DQ3.3 and DQ3.4: both
+are removed, with `iterate model`, in Stage 3's first task. The Settings list below
+follows. RJC also changed how Stage 3 reaches `alis_v2`: no pull request, a merge
+straight into `alis_v2`, and `alis_v2_backup` holding the state of the stage before
+("How each stage runs" has a note). Its review reads the pages on `alis_v2`'s
+hidden version, once the review point is merged (DQ3.5 (a), Prompt 3).*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)
@@ -507,7 +521,10 @@ Every setting of `alis/config.py`, by section:
 - **sim**: beginfrom, convergesig, convergetest, dirname, edgecut, maxperturb,
   newstart, perturb, random, repeat, startid, systematics, systmodule.
 - **generate**: data, overwrite, peaksnr, pixelsize, skyfrac.
-- **iterate**: data, model.
+- **iterate**: data, model. *Removed in Documentation Stage 3 (DQ3.2): the Settings
+  page has no `iterate` section, and Upgrading from ALIS v1 lists the two. `run
+  last_update`, `run logn` and `out reletter`, which ALIS never reads, go too (DQ3.4),
+  and `sim systmodule` takes `continuumpoly` alone (DQ3.3).*
 
 Each setting's entry gives:
 - its type, default and what it does, from `config.py`'s field metadata, so that they
@@ -618,6 +635,10 @@ The site describes the messages in one place, Troubleshooting (Stage 3):
   - readthedocs then builds a preview of the pull request on every push, at the
     address that the pull request's check links. It is usually
     `https://alis-fitting--<number>.org.readthedocs.build/en/<number>/`.
+  - *Changed by RJC for Stage 3 (its Prompt 2): no pull request. The branch is
+    merged straight into `alis_v2`, and `alis_v2_backup` holds `alis_v2` as the
+    stage before left it. The review point is merged into `alis_v2` and pushed, and
+    the review reads the pages on its hidden version (Stage 3's DQ3.5 (a)).*
 - **After every task:**
   - the site builds with no warning (`build-docs`);
   - `tests/test_docs.py` passes;
@@ -824,6 +845,10 @@ menu item and dialog described.
 
 A modeller can write, run and check a `.mod` from the pages alone, and WF hands over
 to the site (DQ.10).
+
+*Stage 3's document adds a first task: the removal of `iterate model`, a
+systematics module of the user's own, and three settings that ALIS never reads
+(DQ3.2–DQ3.4).*
 
 **Tasks:**
 1. **The model file** (WF §1–2, and the code): every block and every data-line

@@ -423,6 +423,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   snips… (Documentation Stage 1).
 - `doc/installing.rst`, which described installing ALIS v1; the documentation's
   Installing page replaces it (Documentation Stage 2).
+- `iterate model`, which changed a model between fits with a module of the user's
+  own. It imported `ihooks`, which Python 3 does not have, so it could not run. Its
+  section goes, with `iterate data`, and so do `run last_update`, `run logn` and
+  `out reletter`, which ALIS never read; the GUI's Renumber labels… renames labels.
+  A model that sets one is refused, with the reason, and the GUI offers to remove
+  the line (Documentation Stage 3).
+- A systematics module of the user's own (`systmodule=mysyst.py`), which ALIS also
+  imported with `ihooks`. A data line's `systmodule=` and `sim systmodule` take the
+  built-in `continuumpoly` (or `default`) or `none`; anything else is refused when
+  the model is read, before any fit (Documentation Stage 3).
 - `run warn_subpix` and its warning of a snip on more sub-pixels per pixel than it
   (100): too many sub-pixels are not a problem, and ALIS warns only where a profile
   has too few. A model that sets it is refused, with a message saying so.

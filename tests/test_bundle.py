@@ -166,11 +166,21 @@ def test_unsupported_names_each_reason():
     argflag = ArgFlag()
     argflag["sim"]["random"] = 10
     reasons = bundle.unsupported(
-        argflag, ["  a.dat resolution=lsffile(name:x.dat) systmodule=mod.py,f\n"]
+        argflag, ["  a.dat resolution=lsffile(name:x.dat) systematics=s.dat\n"]
     )
     text = "\n".join(reasons)
-    for word in ("sim random", "lsffile", "systmodule"):
+    for word in ("sim random", "lsffile", "systematics"):
         assert word in text
+
+
+@UNIT
+def test_the_built_in_systematics_routine_reads_no_file():
+    # A module of the user's own was removed (Documentation Stage 3, DQ3.3), so
+    # systmodule= names the built-in routine, which a bundle can run
+    from alis.config import ArgFlag
+
+    line = "  a.dat systematics=columns systmodule=continuumpoly\n"
+    assert bundle.unsupported(ArgFlag(), [line]) == []
 
 
 @UNIT

@@ -270,58 +270,6 @@ class ClassMain:
             model = self.myfunct(modpass['p0'], output=1)
             msgs.info("Starting simulations",verbose=self._argflag['out']['verbose'])
             simulate.perturb(self, covar, modpass['p0'], parinfo)
-        elif self._argflag['iterate']['model'] is not None:
-            # The user wants to iterate over the model
-            # Get the identifier text
-            if len(self._argflag['iterate']['model'])==2:
-                filename, idtxt = self._argflag['iterate']['model']
-            elif len(self._argflag['iterate']['model'])==1:
-                filename, idtxt = self._argflag['iterate']['model'][0], 'itermodule'
-            else:
-                msgs.error("You can only pass two arguments (separated by a comma) to iterate+model"+msgs.newline()+"The first argument is a python module, the second is a text string")
-            path, file = os.path.split(filename)
-            name, ext = os.path.splitext(file)
-            # Set the import loader
-            try:
-                from ihooks import BasicModuleLoader as srcloader
-            except ImportError:
-                msgs.error("Cannot iterate model without 'ihooks' module installed." + msgs.newline() +
-                           "Install ihooks to continue (note: ihooks is currently only supported in python 2.*)")
-            impload = srcloader()
-            modu = impload.find_module_in_dir(name, path)
-            if not modu: msgs.error("Could not import {0:s}".format(name))
-            itermod = impload.load_module(name, modu)
-            # Now iterate
-            complete = False
-            iternum = 1
-            while not complete:
-                msgs.info("Iterating the model, Iteration {0:d}".format(iternum),verbose=self._argflag['out']['verbose'])
-                # Fit this iteration
-                m = alfit(self._modpass['p0'], parinfo=parinfo, functkw=fa, funcarray=self._funcarray,
-                        verbose=self._argflag['out']['verbose'], modpass=self._modpass, miniter=self._argflag['chisq']['miniter'], maxiter=self._argflag['chisq']['maxiter'],
-                        atol=self._argflag['chisq']['atol'], ftol=self._argflag['chisq']['ftol'], gtol=self._argflag['chisq']['gtol'], xtol=self._argflag['chisq']['xtol'],
-                        ncpus=self._argflag['run']['ncpus'], ngpus=self._argflag['run']['ngpus'], backend=self._argflag['run']['backend'], gputhresh=self._argflag['run']['gputhresh'], shmem=self._argflag['run']['shmem'], fstep=self._argflag['chisq']['fstep'],limpar=self._argflag['run']['limpar'], iterhook=self._iterhook)
-                model = self.myfunct(m.params, output=2)
-                # Pass the fitted information to the user module and obtain and updated model and completion status
-                newmodln = save.modlines(self, m.params, self._modpass, verbose=self._argflag['out']['verbose'])
-                newmerln = save.modlines(self, m.perror, self._modpass, verbose=self._argflag['out']['verbose'])
-                modlines, complete = itermod.loader(self, idtxt, newmodln, newmerln, m, model=model)
-                if not complete: # then update the appropriate variables
-                    self._modlines = modlines
-                    # Reload the new model
-                    self._modpass = load.load_model(self, self._modlines)
-                    # Reload the parameter information array
-                    parinfo, self._levadd = load.load_parinfo(self)
-                    # Reload parameter influence
-                    self._pinfl = load.load_par_influence(self, self._modpass['p0'])
-                    # Re-sub-pixellate the spectrum
-                    self._wavespx, self._contspx, self._zerospx, self._posnspx, self._nsubpixel = load.load_subpixels(self, self._modpass['p0'], warn=True)
-                    # Update the parameter dictionary
-                    fa['state'] = model_eval.FitState.from_orchestrator(self)
-                    iternum += 1
-            self._fitresults = m
-            self._fitparams = m.params
-            self._tend=time.time()
         elif self._argflag['generate']['data']:
             # Save the generated data
             # Go to modelfits to generate the fake data. It won't be written out unless self._argflag['out']['fits'] is True

@@ -49,7 +49,6 @@ def test_run_defaults_include_stage3_cache_on():
     run = RunConfig()
     assert run.cache is True  # Stage 3.1/3.4: caching default flipped on
     assert run.blind is False  # dashboard Stage 6 (Q6.26): it was True
-    assert run.logn is True
     assert run.bintype == "km/s"
     assert run.ncpus == -1
 

@@ -61,9 +61,6 @@ class _DictLike:
 class RunConfig(_DictLike):
     """The ``run`` settings section."""
 
-    last_update: str = _s(
-        "Last updated 27th May 2024", "Not used (when the settings were last revised)."
-    )
     atomic: str = _s(
         "atomic.ecsv", "The atomic data file (one shipped with ALIS, or a path)."
     )
@@ -126,7 +123,6 @@ class RunConfig(_DictLike):
     bintype: str = _s(
         "km/s", "The pixels' binning, unless a data line says: km/s, A or Hz."
     )
-    logn: bool = _s(True, "Not used.")
     capvalue: Optional[float] = _s(None, "Cap the model at this value (None: no cap).")
     # Stage 3.1/3.4: reuse unchanged model components in derivatives
     cache: bool = _s(
@@ -240,7 +236,6 @@ class OutConfig(_DictLike):
     fits: bool = _s(False, "Write the data and the best fit of each snip (_fit.dat).")
     overwrite: bool = _s(False, "Overwrite output files without asking.")
     verbose: int = _s(2, "What ALIS prints: 0 warnings, 1 progress, 2 everything.")
-    reletter: bool = _s(False, "Not used.")
     covar: str = _s("", "Write the covariance matrix to this file (empty: none).")
     convtest: str = _s("", "Write the convergence check's results to this file.")
     # Stage 3.2: write the post-fit quality report
@@ -271,7 +266,7 @@ class SimConfig(_DictLike):
         0.1, "A perturbed start moves each value by at most this fraction."
     )
     systmodule: Optional[str] = _s(
-        None, "The module that makes the simulations' systematics."
+        None, "The systematics routine of the data lines that name none: continuumpoly."
     )
     newstart: bool = _s(
         True, "Start each simulation from values drawn from the covariance."
@@ -304,16 +299,6 @@ class GenerateConfig(_DictLike):
     skyfrac: float = _s(
         0.1, "The sky's noise, as a fraction of the peak (below 1/peaksnr)."
     )
-
-
-@dataclass
-class IterateConfig(_DictLike):
-    """The ``iterate`` settings section."""
-
-    model: Optional[Any] = _s(
-        None, "Iterate the fit with a Python module that changes the model."
-    )
-    data: Optional[Any] = _s(None, "Not used.")
 
 
 @dataclass
@@ -484,7 +469,6 @@ class ArgFlag(_DictLike):
     out: OutConfig = field(default_factory=OutConfig)
     sim: SimConfig = field(default_factory=SimConfig)
     generate: GenerateConfig = field(default_factory=GenerateConfig)
-    iterate: IterateConfig = field(default_factory=IterateConfig)
 
 
 def settings_help():
@@ -503,9 +487,12 @@ def settings_help():
     return out
 
 
-# The names of the sub-pixels before dashboard Stage 14 (Q14.6, Q14.8): each is
-# refused with its new name, and no old name is read. This table is kept for that
-# message alone. None: removed, for the reason REMOVED_SETTINGS gives.
+# The settings that ALIS no longer reads: each is refused, with its new name or
+# the reason it was removed, and none is read. This table is kept for that message
+# alone. None: removed, for the reason REMOVED_SETTINGS gives.
+# - the names of the sub-pixels before dashboard Stage 14 (Q14.6, Q14.8);
+# - the settings removed in Documentation Stage 3: `iterate model`, which could not
+#   run on Python 3 (DQ3.2), and four that ALIS never read (DQ3.2, DQ3.4).
 RENAMED_SETTINGS = {
     ("run", "nsubpix"): ("run", "nsubsigma"),
     ("run", "nsubmin"): ("run", "nsubpixel_min"),
@@ -513,15 +500,36 @@ RENAMED_SETTINGS = {
     ("run", "renew_subpix"): ("run", "nsubpixel_renew"),
     ("run", "warn_subpix"): None,
     ("run", "nsubsigma_min"): None,
+    ("iterate", "model"): None,
+    ("iterate", "data"): None,
+    ("run", "last_update"): None,
+    ("run", "logn"): None,
+    ("out", "reletter"): None,
 }
 _FEW = "ALIS now warns only where a profile has too few sub-pixels"
 _WARNS = "ALIS warns where a profile has fewer sub-pixels than nsubsigma across its σ"
+_UNUSED = "ALIS never used it"
 REMOVED_SETTINGS = {
     ("run", "warn_subpix"): _FEW,
     # Added at Task 14.2, removed at Q14.12: one setting says how many a profile
     # should have
     ("run", "nsubsigma_min"): _WARNS,
+    ("iterate", "model"): (
+        "ALIS no longer changes a model between fits with a module of your own"
+    ),
+    ("iterate", "data"): _UNUSED,
+    ("run", "last_update"): _UNUSED,
+    ("run", "logn"): _UNUSED,
+    ("out", "reletter"): _UNUSED
+    + " (the GUI's Renumber labels…, on the Components tab, renames labels)",
 }
+# The systematics routines a data line's systmodule= (and sim systmodule) may name:
+# a module of the user's own was removed in Documentation Stage 3 (DQ3.3)
+SYSTEMATICS_ROUTINES = ("continuumpoly", "default")
+SYSTMODULE_REMOVED = (
+    "ALIS no longer runs a systematics module of your own: 'continuumpoly' (or"
+    " 'default') is the routine it has, or 'none'"
+)
 RENAMED_DATA_KEYWORDS = {"nsubpix": "nsubsigma"}
 
 

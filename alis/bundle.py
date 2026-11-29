@@ -457,8 +457,6 @@ def unsupported(argflag, datlines, files=None):
         reasons.append("'sim perturb' runs simulations")
     if argflag["sim"]["beginfrom"] not in ("", '""'):
         reasons.append("'sim beginfrom' reads a fit from disk")
-    if argflag["iterate"]["model"] is not None:
-        reasons.append("'iterate model' reads a module from disk")
     if argflag["generate"]["data"]:
         reasons.append("'generate data' writes data files")
     for line in datlines:
@@ -475,8 +473,6 @@ def unsupported(argflag, datlines, files=None):
                         )
             elif key == "systematics" and value.lower() not in ("columns", "none"):
                 reasons.append("'systematics' reads a file from disk: " + word)
-            elif key == "systmodule" and value.lower() != "none":
-                reasons.append("'systmodule' reads a module from disk: " + word)
     return reasons
 
 

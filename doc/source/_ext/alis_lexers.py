@@ -31,7 +31,7 @@ from pygments.token import (
 __all__ = ["AlisLexer", "AlisMessageLexer", "SECTIONS"]
 
 # The sections of ALIS's settings (alis/config.py), the first word of a setting
-SECTIONS = ("run", "chisq", "plot", "plotscript", "out", "sim", "generate", "iterate")
+SECTIONS = ("run", "chisq", "plot", "plotscript", "out", "sim", "generate")
 
 
 class AlisLexer(RegexLexer):
