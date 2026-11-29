@@ -139,6 +139,13 @@ in step, the removal, and the workflow guide as a pointer. Stage 4's document,
 two help texts are corrected (DQ4.2), when the code behind `out reletter` goes
 (DQ4.3), and whether the `atomic-data` skill is rewritten (DQ4.4).*
 
+*Stage 4's Prompt 1 (2026-11-29) applied RJC's responses, each the lean (a): the
+parsers are read through `make_parser()`; the two help texts are corrected; the code
+behind `out reletter` goes in Stage 5 (below); the `atomic-data` skill is rewritten.
+RJC also asked that, once the solar abundances are in the atomic table, the Atomic
+data page and the GUI's Help menu show a table of the elements and their isotopes
+(`deferred_work.md` §7.3).*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)
@@ -941,7 +948,10 @@ written where every later stage reads it.
      drift), and how to run it;
    - a figure for a few examples only (DQ.7).
 2. **The Developer guide, part 1:** How ALIS is organised; Adding a model function
-   (checked against the `new-alfunc` skill); GPU kernels.
+   (checked against the `new-alfunc` skill); GPU kernels. *With Adding a model
+   function, the unused `reletter` argument of `parout` (ten function modules) and of
+   `save.print_model` and `save.modlines` is removed, with the regression harness's
+   check that no `.mod.out` changes (Stage 4's DQ4.3 (a)).*
 3. **The Developer guide, part 2:** The GUI's code (which says once that the GUI's
    code is `alis/dashboard/`); Tests and the regression harness; Writing the
    documentation.

@@ -9,9 +9,9 @@
 >   build;
 > - the completeness tests that fail when the code has something the pages do not.
 >
-> Its changes to ALIS, if DQ4.1 and DQ4.2 take their leans: the two commands'
-> parsers can be read without parsing a command line, and two settings' help texts
-> say what the settings do. ALIS's messages are not changed (DQ.15).
+> Its changes to ALIS (DQ4.1, DQ4.2): the two commands' parsers can be read without
+> parsing a command line, and two settings' help texts say what the settings do.
+> ALIS's messages are not changed (DQ.15).
 >
 > The rules of `documentation_stage0.md` hold: "How the pages are written" for every
 > page, and "How each stage runs" for the stage. Those include the GUI and Ryan Cooke
@@ -43,6 +43,37 @@ already reads them. Each example line is fenced as `alis`, and that test reads i
 (`run_alis.parser` and `scripts/dashboard.parser` return the parsed arguments), so
 the Command line directive needs them split (DQ4.1).*
 
+*Prompt 1 (2026-11-29) applied RJC's responses, each the lean (a), logged in
+`logs/documentation_stage4_log.md`:*
+- *DQ4.1: each command's script gains `make_parser()`, which the Command line
+  directive reads;*
+- *DQ4.2: the help texts of `run datadirc` and `out convtest` are corrected in Task
+  4.1. `out convtest`'s says what it writes: `<model>.convY` or `.convN`, so that a
+  listing of the folder shows whether the fit converged, and `<model>.mod.out.conv`;*
+- *DQ4.3: the `reletter` argument of `parout` goes in Documentation Stage 5, with the
+  Developer guide's Adding a model function;*
+- *DQ4.4: the `atomic-data` skill is rewritten (Task 4.7). RJC also asked for a note
+  in `deferred_work.md` (§7.3): when the solar abundances are in the atomic table,
+  the documentation gains a table of each element, its dominant isotope and the
+  isotopes the table has, and the GUI shows it under Help, View atomic data… (with
+  dashboard Stage 15's item 17).*
+
+*No query is open, and no code was changed. The stage is ready for Task 4.1.*
+
+*Prompt 2 (2026-11-29) built Tasks 4.1–4.7, logged in
+`logs/documentation_stage4_log.md`: the four directives and `make_parser()`, with
+their tests and batches; the nine pages, every table drawn from the code; the
+completeness tests; the `atomic-data` skill. Changes from the design, each logged:*
+- *`thar` cannot be loaded (`KeyError` in `set_vars`): its page says so, and it joins
+  dashboard Stage 15's "Found by the documentation";*
+- *`gaussian` is on Emission alone, since under `absorption` it multiplies by the
+  Gaussian itself;*
+- *three functions' examples are not read by the tests: `thar` and `apod`, which
+  cannot run yet, and `lsf`, which needs linetools;*
+- *`chisq maxiter` is not among Upgrading's new defaults: 2000 was v1's too.*
+
+*Task 4.8 waits for RJC to commit, merge the branch into `alis_v2` and push it.*
+
 ## RJC first
 
 Stage 3 closes with its merge into `alis_v2` (5a23288, pushed). Then, before Task 4.1:
@@ -53,6 +84,16 @@ Stage 3 closes with its merge into `alis_v2` (5a23288, pushed). Then, before Tas
 
 Prompt 1 checks that `alis_v2`'s hidden version built the merge of Stage 3, and that
 CI passed on it.
+
+*(Checked at Prompt 1:*
+- *readthedocs build 36239688 of `alis_v2`, at the merge (5a23288), succeeded, and CI
+  run 46239874420 passed on every job of its push (both checked at Stage 3's close;
+  `alis_v2` has had no push since);*
+- *`alis_v2_doc_stage4` is at 6d1d13d: Stage 3's close (fd6933c), then this document
+  (7da9fbe, 6d1d13d). fd6933c, pushed to `alis_v2_doc_stage3` with CI passing, holds
+  only Stage 3's close documents and is not in `alis_v2`: it reaches it with this
+  stage's merge;*
+- *`alis_v2_backup` is at 5a23288, `alis_v2` as Stage 3 left it.)*
 
 ## Design
 
@@ -107,21 +148,24 @@ Each directive is a docutils table, so that the theme draws it as it draws the
 pages' own. A name that ALIS does not have is an error of the build, which `-W`
 turns into a failure.
 
-**With DQ4.1 (a):** `alis/scripts/run_alis.py` and `alis/scripts/dashboard.py` each
+**The parsers (DQ4.1 (a)):** `alis/scripts/run_alis.py` and `alis/scripts/dashboard.py` each
 gain `make_parser()`, which builds and returns the `argparse.ArgumentParser`;
 `parser(options)` becomes `make_parser().parse_args(options)`. Nothing else
 changes: the tests that call `parser([...])` pass as they are.
 
-**With DQ4.2 (a):** two help texts in `alis/config.py`, found wrong in Stage 3:
+**The help texts (DQ4.2 (a)):** two in `alis/config.py`, found wrong in Stage 3, to
+be settled in the task within the line of `--list-settings`, of this kind:
 - `run datadirc`: "The folder of the data files, from the folder run_alis runs in."
   (now "relative to the model");
-- `out convtest`: "Any name: write the convergence check's results, <model>.convY or
-  .convN and <model>.mod.out.conv." (now "Write the convergence check's results to
-  this file", but the name is not used).
+- `out convtest`: "Any value: write <model>.convY if the convergence check converged,
+  or .convN, and <model>.mod.out.conv." (now "Write the convergence check's results
+  to this file", but the name is not used). The empty `.convY` or `.convN` lets a
+  listing of the folder show whether the fit converged (RJC, DQ4.2's response); a
+  better way is for later.
 
 **Tests** (`unit`, in `tests/test_docs.py`), on the directives' own functions, with
 no Sphinx: each table has a row for every parameter, keyword, setting and option the
-code has; an unknown name is refused. With DQ4.1 (a), in `test_cli.py`: `parser()`
+code has; an unknown name is refused. In `test_cli.py`: `parser()`
 parses as before.
 
 ### The pages
@@ -206,11 +250,12 @@ directive naming a function that does not exist fails the build.
 
 ### The `atomic-data` skill (Task 4.7; DQ4.4)
 
-With DQ4.4 (a), `.claude/skills/atomic-data/SKILL.md` is rewritten for
-`alis/data/atomic.ecsv`: its ten columns; how ions are named; adding a transition
-(a duplicate checked by ion and wavelength, physical ranges, the row in its ion's
-group); validating the table as `load.check_atomic_table` and the converter do;
-converting an `.xml` with `convert_xmlFormat_to_ecsvFormat.py`. No `nrows`.
+`.claude/skills/atomic-data/SKILL.md` is rewritten for `alis/data/atomic.ecsv`
+(DQ4.4 (a)): its ten columns; how ions are named; adding a transition (a duplicate
+checked by ion and wavelength, physical ranges, the row in its ion's group);
+validating the table as `load.check_atomic_table` and the converter do; converting an
+`.xml` with `convert_xmlFormat_to_ecsvFormat.py`. No `nrows`. It says that
+`SolarAbundance` is not yet filled (`deferred_work.md` §7.3).
 
 ### What stays as it is
 
@@ -218,7 +263,10 @@ converting an `.xml` with `convert_xmlFormat_to_ecsvFormat.py`. No `nrows`.
   DQ4.2 name.
 - The pages of Stages 2 and 3, but for a link where they name what a Stage 4 page
   describes.
-- The `reletter` argument of the functions' `parout`, until DQ4.3's answer.
+- The `reletter` argument of the functions' `parout`, which goes in Documentation
+  Stage 5 (DQ4.3 (a)).
+- The Atomic data page, but for links: the table of elements and their isotopes waits
+  for the solar abundances (`deferred_work.md` §7.3; DQ4.4's response).
 - The v1.0 manual (DQ.11).
 
 ## Tasks
@@ -230,14 +278,14 @@ converting an `.xml` with `convert_xmlFormat_to_ecsvFormat.py`. No `nrows`.
 > - `tests/test_docs.py` passes;
 > - pre-commit passes on the task's Python files (never on untracked `context/`).
 >
-> Task 4.1 changes ALIS (with DQ4.1 and DQ4.2), so it runs the `unit` and `gui`
+> Task 4.1 changes ALIS (DQ4.1, DQ4.2), so it runs the `unit` and `gui`
 > batches, also under CI's versions. The `unit` and `gui` batches run again at the
 > close.
 >
 > Each page task (4.2–4.5) also reads its page against "How the pages are written".
 
-**4.1 — The directives (`doc/source/_ext/alisdoc.py`; with DQ4.1 and DQ4.2,
-`alis/scripts/run_alis.py`, `dashboard.py` and `alis/config.py`).**
+**4.1 — The directives (`doc/source/_ext/alisdoc.py`; `alis/scripts/run_alis.py`,
+`dashboard.py` and `alis/config.py`, DQ4.1 and DQ4.2).**
 - The four directives of "The directives", and their tests.
 - **Check:**
   - each directive, on a scratch page, writes a table with every row the code has,
@@ -349,6 +397,9 @@ own.
 
 **Response:** I agree with (a).
 
+*Applied (Prompt 1): `make_parser()` in both scripts, read by `alis-cli`, as "The
+directives" gives (Task 4.1).*
+
 **DQ4.2 — Two help texts that Stage 3 found wrong.** The Settings tables print each
 setting's help from `config.py`, which `run_alis --list-settings` and the GUI's
 settings show too.
@@ -366,6 +417,11 @@ My lean: (a). A table made from the code should not need a note that contradicts
 
 **Response:** I agree with (a). The reason for outputting `.convY` and `.convN` is so that the user can see on the terminal if the model converged (convY) or not (convN). We can introduce a better way to do this in the future, but for now, the help text should reflect the current behavior.
 
+*Applied (Prompt 1): both help texts are corrected in Task 4.1. `out convtest`'s says
+what it writes, and why the empty `.convY` or `.convN` (a listing shows whether the
+fit converged). Whether the setting should use its value stays with dashboard Stage
+15 ("Found by the documentation").*
+
 **DQ4.3 — The code behind `out reletter`.** Stage 3 removed the setting. The
 `reletter` argument of `parout`, in ten function modules (`base`, `voigt`,
 `polynomial`, `spline`, `splineabs`, `shift`, `phionxs`, `multivfwhm`, `lsfspline`),
@@ -382,6 +438,10 @@ runs the harness.
 
 **Response:** I agree with (a).
 
+*Applied (Prompt 1): the `reletter` argument stays until Documentation Stage 5, whose
+Developer guide task removes it, with the regression harness's check that no
+`.mod.out` changes (`documentation_stage0.md`, Stage 5).*
+
 **DQ4.4 — The `atomic-data` skill.** `.claude/skills/atomic-data/SKILL.md` still
 describes `atomic.xml`, with an `nrows` attribute to keep in step, and names ions by
 an atomic number. Stage 3 checked the table without it.
@@ -394,7 +454,15 @@ stages already keep the project's skills (`build-docs`) in step.
 
 **Response:** I agree with (a). Please also add a note for deferred work to include the solar abundances in the atomic file, and when this is implemented, we should also provide a table in the documentation that lists the element, their dominant isotope, and the allowed isotopes for each element. This will help users understand the atomic data better. Note that this table should also be provided in the GUI as well under the `Help` menu, `View atomic data...`.
 
+*Applied (Prompt 1), option (a): Task 4.7 rewrites the skill, which says that
+`SolarAbundance` is not yet filled. `deferred_work.md` §7.3 gains RJC's note: with the
+abundances in the table, the Atomic data page gains a table of each element, its
+dominant isotope and the isotopes the table has, and the GUI shows the same table
+under Help, View atomic data…. `dashboard_stage15.md`'s item 17, the GUI's dialog of
+the atomic data, notes both.*
+
 ## Prompts
 
 > RJC will be responsible for writing this section.
 1. Please read my responses to your queries, the ALIS code base, and the dashboard development (their design documents and logs) and the documentation prepared so far (their design documents and logs). If anything is unclear, ask in the Queries section, and I will respond; when everything is clear, please update this document to reflect any changes to the design document based on my responses. Please let me know when you are ready to proceed with the next steps of the documentation development in this stage.
+2. Please execute the tasks in order. There is no need to stop between tasks unless you encounter an issue that requires clarification (in which case, please ask the question in the Queries section) or if the context reaches 75% or more.
