@@ -169,9 +169,10 @@ correctness first, then what users need next, then effort; RJC orders the work.
   closed on 2026-11-27, and Stage 2 (`documentation_stage2.md`, Getting started and
   the GUI) on 2026-11-28, and Stage 3 (`documentation_stage3.md`, Fitting with ALIS;
   `iterate model`, a systematics module of the user's own and three unused settings
-  removed) on 2026-11-29. Stage 4 (`documentation_stage4.md`, the reference made
-  from the code) has DQ4.1–DQ4.4 answered, each the lean (a). Each stage is built
-  on its own branch. Stages 1 and 2 were previewed through a pull request into `alis_v2`;
+  removed) on 2026-11-29, and Stage 4 (`documentation_stage4.md`, the reference made
+  from the code) the same day. Stage 5 (`documentation_stage5.md`, Examples, the
+  Developer guide and the release) waits for the answers to DQ5.1–DQ5.3. Each stage
+  is built on its own branch. Stages 1 and 2 were previewed through a pull request into `alis_v2`;
   from Stage 3, a stage is merged straight into it (RJC).
   `CONTRIBUTING.md` is in Documentation Stage 5.
 

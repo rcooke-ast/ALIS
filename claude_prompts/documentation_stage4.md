@@ -74,6 +74,12 @@ completeness tests; the `atomic-data` skill. Changes from the design, each logge
 
 *Task 4.8 waits for RJC to commit, merge the branch into `alis_v2` and push it.*
 
+*Prompt 3 (2026-11-29) closed the stage (Tasks 4.8 and 4.9), logged in
+`logs/documentation_stage4_log.md`. RJC had merged the branch into `alis_v2`
+(a4ca4e3), pushed it, and read the pages there. The review page has no open
+question; every check of the close passes; Documentation Stage 5's document,
+`documentation_stage5.md`, is written, with DQ5.1–DQ5.3.*
+
 ## RJC first
 
 Stage 3 closes with its merge into `alis_v2` (5a23288, pushed). Then, before Task 4.1:
@@ -466,3 +472,4 @@ the atomic data, notes both.*
 > RJC will be responsible for writing this section.
 1. Please read my responses to your queries, the ALIS code base, and the dashboard development (their design documents and logs) and the documentation prepared so far (their design documents and logs). If anything is unclear, ask in the Queries section, and I will respond; when everything is clear, please update this document to reflect any changes to the design document based on my responses. Please let me know when you are ready to proceed with the next steps of the documentation development in this stage.
 2. Please execute the tasks in order. There is no need to stop between tasks unless you encounter an issue that requires clarification (in which case, please ask the question in the Queries section) or if the context reaches 75% or more.
+3. I've pushed all the changes, and everything looks good, so let's continue with the next tasks in this stage of development, or close the stage if everything is complete and draw up the design document for the next stage. If anything is unclear, please ask in the Queries section and I will respond.
