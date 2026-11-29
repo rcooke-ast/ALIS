@@ -146,6 +146,13 @@ RJC also asked that, once the solar abundances are in the atomic table, the Atom
 data page and the GUI's Help menu show a table of the elements and their isotopes
 (`deferred_work.md` §7.3).*
 
+*Stage 4 closed on 2026-11-29 (its Task 4.9), merged into `alis_v2` at a4ca4e3: the
+nine reference pages, every table drawn from the code by `alisdoc.py`'s four
+directives, and the completeness tests. Stage 5's document,
+`documentation_stage5.md`, was written from this plan. Its queries ask whether ALIS
+goes on PyPI, and under which name (DQ5.1), which examples have a figure (DQ5.2),
+and how the CHANGELOG is written for the release (DQ5.3).*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)
