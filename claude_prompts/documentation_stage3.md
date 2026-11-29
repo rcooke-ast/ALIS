@@ -120,6 +120,19 @@ skill is out of date.*
 
 *Task 3.9 waits for RJC to commit, merge the branch into `alis_v2` and push it.*
 
+*Prompt 5 (2026-11-29) closed the stage (Tasks 3.9 and 3.10), logged in
+`logs/documentation_stage3_log.md`. RJC had merged the branch into `alis_v2`
+(5a23288) and pushed it, and read the pages there. At 9b12ae0:*
+- *the review page, https://claude.ai/artifact/Qesm4irHfzdvjeVd3Q8HJ9, with two open
+  questions carried into Stage 4's document (DQ4.3, DQ4.4);*
+- *the site builds with no warning, here and on readthedocs, and every check of the
+  close passes;*
+- *the batches give `unit` 2590 passed, 119 skipped, and `gui` 346;*
+- *CI passes on every job of the merge's push.*
+
+*Documentation Stage 4's document, `documentation_stage4.md`, is written, with
+DQ4.1–DQ4.4.*
+
 ## RJC first
 
 Stage 2 closes with the merge of pull request #19 into `alis_v2`. Then, before Task
@@ -903,3 +916,4 @@ way.*
 2. I have responded to your queries. Please review these responses and update the design document if required. If you have any further questions or need clarification, please ask in the Queries section. Once everything is clear, please confirm that you are ready to proceed with the firs task of stage 3. Note that I will not be performing a Pull Request this time. I will instead merge straight into the `alis_v2` branch. I have instead created a new backup of the `alis_v2` branch (`alis_v2_backup`) that will store the state of the branch at the end of the preceding stage. Please let me know when you are ready to proceed with the first task of stage 3.
 3. I have responded to your queries. Please review these responses and update the design document if required. If you have any further questions or need clarification, please ask in the Queries section. Once everything is clear, please confirm that you are ready to proceed with the first task of stage 3.
 4. Please execute the tasks in order. There is no need to stop between tasks unless you encounter an issue that requires clarification (in which case, please ask the question in the Queries section) or if the context reaches 75% or more.
+5. I've pushed all the changes, and everything looks good, so let's continue with the next tasks in this stage of development, or close the stage if everything is compelte and draw up the design document for the next stage. If anything is unclear, please ask in the Queries section and I will respond.

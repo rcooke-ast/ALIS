@@ -165,11 +165,12 @@ correctness first, then what users need next, then effort; RJC orders the work.
 - **Planned:** in `documentation_stage0.md` (D87), Documentation Stages 1–5. The
   plan's queries (DQ.1–DQ.19) are answered. Documentation Stage 1 (the skeleton)
   closed on 2026-11-27, and Stage 2 (`documentation_stage2.md`, Getting started and
-  the GUI) on 2026-11-28. Stage 3 (`documentation_stage3.md`, Fitting with ALIS)
-  has DQ3.1–DQ3.4 answered (`iterate model`, a systematics module of the user's
-  own and three unused settings are removed, in its Task 3.1), and DQ3.5. Each
-  stage is built on its own branch. Stages 1 and 2 were previewed through a pull
-  request into `alis_v2`; Stage 3 is merged straight into it (RJC).
+  the GUI) on 2026-11-28, and Stage 3 (`documentation_stage3.md`, Fitting with ALIS;
+  `iterate model`, a systematics module of the user's own and three unused settings
+  removed) on 2026-11-29. Stage 4 (`documentation_stage4.md`, the reference made
+  from the code) waits for the answers to DQ4.1–DQ4.4. Each stage is built on its
+  own branch. Stages 1 and 2 were previewed through a pull request into `alis_v2`;
+  from Stage 3, a stage is merged straight into it (RJC).
   `CONTRIBUTING.md` is in Documentation Stage 5.
 
 ### 1.3 YAML/TOML model files (Stage 5.1)

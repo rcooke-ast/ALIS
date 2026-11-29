@@ -130,6 +130,15 @@ straight into `alis_v2`, and `alis_v2_backup` holding the state of the stage bef
 ("How each stage runs" has a note). Its review reads the pages on `alis_v2`'s
 hidden version, once the review point is merged (DQ3.5 (a), Prompt 3).*
 
+*Stage 3 closed on 2026-11-29 (its Task 3.10), merged into `alis_v2` at 5a23288:
+the five pages of Fitting with ALIS and Atomic data, the four tests that keep them
+in step, the removal, and the workflow guide as a pointer. Stage 4's document,
+`documentation_stage4.md`, was written from this plan. It changes the plan's Stage
+4 in one way: its test that every example line parses is Stage 3's test of every
+`alis` block. Its queries ask how the commands' parsers are read (DQ4.1), whether
+two help texts are corrected (DQ4.2), when the code behind `out reletter` goes
+(DQ4.3), and whether the `atomic-data` skill is rewritten (DQ4.4).*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)

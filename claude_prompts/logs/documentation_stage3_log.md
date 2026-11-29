@@ -581,3 +581,110 @@ grey boxes and Table 1 belong to the manual, which is not edited (DQ.11).
 
 Task 3.9 waits for RJC to commit Tasks 3.1–3.8, merge the branch into `alis_v2` and
 push it (DQ3.5 (a)).
+
+## Prompt 5 (2026-11-29): Tasks 3.9 and 3.10, the close
+
+RJC committed Tasks 3.1–3.8 (bef4008 and 9b12ae0, "stage 3 closed"), merged the
+branch into `alis_v2` (5a23288) and pushed both. Prompt 5: "I've pushed all the
+changes, and everything looks good, so let's continue with the next tasks in this
+stage of development, or close the stage if everything is complete and draw up the
+design document for the next stage."
+
+### The merge, checked
+
+- readthedocs build 36239688 of `alis_v2`, at 5a23288: success. On the hidden
+  version, all 36 pages answer; the five pages show their 13 `alis` blocks (the
+  included model among them) and 31 quoted messages, and the site its 20 images.
+- CI run 46239874420, the push of the merge to `alis_v2`: every job passed. `docs`
+  35 s, `lint` 17 s, `unit` 2–3 min, `examples` 6–9 min, `gui` 20 min on macOS and 37
+  min on Ubuntu.
+- The branch's own push (9b12ae0) ran CI too; the run of bef4008 was cancelled by the
+  next push, as CI's concurrency does.
+
+### Task 3.9 — The review
+
+Published, draft 1: https://claude.ai/artifact/Qesm4irHfzdvjeVd3Q8HJ9 (private to
+RJC). Built by the session scratchpad's
+`review3/build_doc3_review.py`, in Stage 2's style, from the pages themselves (their
+sentences of purpose, words, blocks and quoted messages). It gives:
+- the hidden version, with a link to each of the five pages, and what to look for on
+  each;
+- what the removal took, with what ALIS now says;
+- the 31 messages the pages quote, so that RJC can add those users ask about;
+- where the pages differ from WF, and what was found for later stages;
+- two open questions, each with a lean, carried into Stage 4's document: the code
+  behind `out reletter` (DQ4.3) and the `atomic-data` skill (DQ4.4);
+- the checks.
+
+RJC had read the pages on the hidden version ("everything looks good"), so the close
+followed in the same prompt. Comments on the review page are answered at Stage 4's
+Prompt 1.
+
+### Task 3.10 — The close
+
+**The stage's checks**, at 9b12ae0 (the same tree as 5a23288):
+- **The site builds with no warning**, here (`sphinx-build -W --keep-going`, in the
+  scratch venv with the `docs` extra, from a `git archive` of 9b12ae0) and on
+  readthedocs (build 36239688).
+- **The five pages have no `% Written in:` line, and the other 19 keep theirs** (17
+  pages without, 19 with, of 36).
+- **Every `alis` block is read by ALIS's loader, and every quoted message is ALIS's:**
+  `test_docs.py` passes (73), and on a copy of 9b12ae0 each scratch fault fails its
+  test (an unknown data-line keyword; an unmarked `1e4`; a quoted warning, "Too few
+  sub-pixels are recorded for", reworded in `alis/load.py`; `colour` added to
+  `load_data`'s keywords; a page naming `J1358p6522`).
+- **The log's table** holds every section of the old WF and every chapter of the v1.0
+  manual (Task 3.8).
+- **No page names a `context/` fit**, and **no text a user sees says "dashboard" or
+  "RJC":** `test_docs.py` and `test_gui_by_name.py` pass.
+- **The batches**, on a snapshot of 9b12ae0 (`unit` collecting 2709): `unit` 2590
+  passed, 119 skipped (2 min 11 s; Task 3.1's 2574, plus `test_docs.py`'s 16 new
+  tests); `gui` 346 passed (11 min 39 s).
+
+**The stage's counts:**
+- **Pages:** five written in full, 5,607 words (The model file the longest, at
+  1,735): The model file, Running from the command line, Synthetic data and
+  simulations, Atomic data, and Troubleshooting. With Stages 1 and 2, 17 of the 36
+  are written.
+- **Blocks and messages:** 12 `alis` blocks and the included `fit_spectra.mod`, each
+  read by ALIS in every run of the tests; 31 quoted messages (24, 6 and 1), each
+  matched to ALIS's code and each raised by a run made for it.
+- **ALIS:** the `iterate` section, a systematics module of the user's own
+  (`import_user_module` and two `ihooks` imports), and `run last_update`, `run logn`
+  and `out reletter` removed; five settings and a data-line value refused with their
+  reasons; `load.set_params` checks a removed name before its section. 211 lines
+  removed, 83 added in `alis/` and `tests/` at Task 3.1.
+- **Tests:** `test_docs.py` 73 (Stage 2's close: 56); `test_removed_settings.py` 32
+  (new); three of `test_load_files.py` removed; one of `test_bundle.py` added.
+- **Batches:** at Task 3.1, `unit` 2574 passed, 119 skipped, `gui` 346, under CI's
+  versions `unit` 2564/129 and `gui` 346, and the harness's `fast` 161; at the close,
+  `unit` 2590 passed, 119 skipped, and `gui` 346.
+- **CI:** every job passed on the merge's push (run 46239874420) and on the branch's
+  (46239820574, at 9b12ae0).
+
+### Documentation Stage 4's document
+
+`claude_prompts/documentation_stage4.md`, written from `documentation_stage0.md`'s
+Stage 4, this log and 9b12ae0:
+- **What it builds:** `alisdoc.py`'s four directives (`alis-function`,
+  `alis-settings`, `alis-renamed`, `alis-cli`); Model functions (an index and five
+  pages by kind, 32 functions), Settings (seven sections), Command line (`run_alis`
+  and `alis`) and Upgrading from ALIS v1; the completeness tests; the `atomic-data`
+  skill rewritten (DQ4.4).
+- **One change to the plan:** the test that every example line parses is Stage 3's
+  test of every `alis` block.
+- **Found while drafting:** neither command's parser can be read without parsing a
+  command line (`parser(options)` returns the arguments).
+- **Its queries, each with a lean (a):** DQ4.1, how the parsers are read
+  (`make_parser()`); DQ4.2, the two help texts Stage 3 found wrong (corrected); DQ4.3,
+  the code behind `out reletter` (removed in Stage 5, with the Developer guide); DQ4.4,
+  the `atomic-data` skill (rewritten).
+
+**Also changed:** `documentation_stage0.md` (a header note on Stage 3's close and
+Stage 4's document), `deferred_work.md` §1.2, `dashboard_stage15.md` (a section,
+"Found by the documentation", of six points from this stage, unnumbered, for RJC to
+choose), and this stage's document (a Prompt 5 note).
+
+Documentation Stage 3 is closed. Its merge into `alis_v2` (5a23288) is pushed;
+Stage 4 waits for RJC's answers to DQ4.1–DQ4.4, and for its branch,
+`alis_v2_doc_stage4`.
