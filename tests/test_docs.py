@@ -701,6 +701,11 @@ def model_data(text):
     ):
         found = _example_file(line.split()[0])
         data[path] = found.read_bytes() if found else _synthetic(line)
+        # A line spread function's file (lsffile), from examples/ where it is there
+        for name in re.findall(r"lsffile\([^)]*?name:([^,;)]+)", line):
+            lsf = _example_file(name)
+            if lsf is not None:
+                data[name] = lsf.read_bytes()
     return data
 
 
@@ -1012,3 +1017,162 @@ def test_the_data_line_words_are_read_from_load_data():
         + "".join("| `{0}` | … |\n".format(c) for c in columns)
     )
     assert missing_from_tables(page, keywords, columns) == ["keyword " + keywords[0]]
+
+
+# -- Documentation Stage 4: the reference pages' tables ----------------------------
+#
+# alisdoc.py's directives draw these tables from ALIS in every build. Here they are
+# read without Sphinx, through alisdoc_tables.py.
+
+
+def load_tables():
+    """The reference pages' tables (doc/source/_ext/alisdoc_tables.py)."""
+    spec = importlib.util.spec_from_file_location(
+        "alisdoc_tables", SOURCE / "_ext" / "alisdoc_tables.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_a_functions_tables_have_every_parameter_and_keyword():
+    tables = load_tables()
+    functions = tables.registry()
+    assert len(functions) == 32
+    for name, inst in functions.items():
+        (_, params), (_, keywords) = tables.function_tables(name)
+        assert [row[0] for row in params] == ["`{0}`".format(p) for p in inst._parid]
+        assert [row[0] for row in keywords] == [
+            "`{0}`".format(k) for k in inst._keywd if k != "input"
+        ]
+
+
+def test_a_functions_table_gives_its_defaults_and_limits():
+    (_, params), (_, keywords) = load_tables().function_tables("voigt")
+    bturb = next(row for row in params if row[0] == "`bturb`")
+    assert bturb == ["`bturb`", "`7.0`", "free", "≥ 0.5"]
+    damping = next(row for row in params if row[0] == "`damping`")
+    assert damping[2] == "fixed"
+    assert ["`logN`", "`True`"] in keywords
+
+
+def test_a_sections_table_has_every_setting():
+    from alis.config import ArgFlag, settings_help
+
+    tables = load_tables()
+    for section, helps in settings_help().items():
+        _, rows = tables.settings_table(section)
+        assert [row[0] for row in rows] == [
+            "`{0} {1}`".format(section, key) for key in helps
+        ]
+        assert [row[-1] for row in rows] == list(helps.values())
+    assert len(settings_help()) == len(ArgFlag().keys())
+
+
+def test_the_settings_tables_name_the_option_and_the_gui():
+    _, rows = load_tables().settings_table("run")
+    ncpus = next(row for row in rows if row[0] == "`run ncpus`")
+    assert ncpus[3] == "`-c, --cpus`" and ncpus[4] == "this computer's preferences"
+    modname = next(row for row in rows if row[0] == "`run modname`")
+    assert modname[4] == "ALIS itself"
+
+
+def test_the_renamed_table_has_every_old_name():
+    from alis import config
+
+    _, rows = load_tables().renamed_table()
+    names = [row[0] for row in rows]
+    for section, key in config.RENAMED_SETTINGS:
+        assert "`{0} {1}`".format(section, key) in names
+    assert any("`nsubpix=`" in name for name in names)
+    iterate = rows[names.index("`iterate model`")][1]
+    assert (
+        iterate.startswith("Removed: ")
+        and config.REMOVED_SETTINGS[("iterate", "model")] in iterate
+    )
+
+
+@pytest.mark.parametrize("command", ["run_alis", "alis"])
+def test_the_command_line_tables_have_every_option(command):
+    tables = load_tables()
+    _, rows = tables.cli_table(command)
+    text = " ".join(row[0] for row in rows)
+    for name in tables.option_strings(command):
+        assert name in text
+
+
+@pytest.mark.parametrize("call", ["function_tables", "settings_table", "cli_table"])
+def test_a_name_alis_does_not_have_is_refused(call):
+    with pytest.raises(KeyError, match="ALIS has no"):
+        getattr(load_tables(), call)("nosuchname")
+
+
+# -- Documentation Stage 4: the completeness tests ----------------------------------
+#
+# Every function, setting section and command of ALIS has its directive on its page,
+# so that one added without its page fails here, and its tables come from the code.
+
+FUNCTION_PAGES = tuple(
+    "user/reference/functions/" + name
+    for name in ("absorption", "emission", "resolution", "shifts", "parameters")
+)
+# Functions whose example a test cannot read, each with the words of its page that
+# say why: thar and apod cannot run yet (apod: dashboard Stage 15, item 12), and lsf
+# needs linetools, which ALIS does not install
+NOT_READ = {
+    "thar": "`thar` cannot be used yet",
+    "apod": "`apod` cannot be used yet",
+    "lsf": "pip install linetools",
+}
+
+
+def directives(name, addresses):
+    """Each argument of a directive ``name`` on the pages, by page."""
+    pattern = re.compile(r"^```\{" + re.escape(name) + r"\}[ \t]*(\S*)", re.MULTILINE)
+    return {
+        address: pattern.findall(page_path(address).read_text(encoding="utf-8"))
+        for address in addresses
+    }
+
+
+def test_every_function_has_its_table_on_one_page():
+    found = directives("alis-function", FUNCTION_PAGES)
+    named = [name for names in found.values() for name in names]
+    functions = set(load_tables().registry())
+    missing = sorted(functions - set(named))
+    assert not missing, "functions with no alis-function directive: {0}".format(missing)
+    unknown = sorted(set(named) - functions)
+    assert not unknown, "directives naming no function of ALIS: {0}".format(unknown)
+    twice = sorted({n for n in named if named.count(n) > 1})
+    assert not twice, "functions with two tables: {0}".format(twice)
+
+
+def test_every_settings_section_has_its_table_on_settings():
+    from alis.config import ArgFlag
+
+    found = directives("alis-settings", ["user/reference/settings"])
+    assert found["user/reference/settings"] == list(ArgFlag().keys())
+
+
+def test_the_command_line_and_upgrading_pages_have_their_tables():
+    assert directives("alis-cli", ["user/reference/command-line"]) == {
+        "user/reference/command-line": ["run_alis", "alis"]
+    }
+    assert directives("alis-renamed", ["user/reference/upgrading"]) == {
+        "user/reference/upgrading": [""]
+    }
+
+
+def test_every_function_has_an_example_alis_reads_on_its_page():
+    missing = []
+    for address, names in directives("alis-function", FUNCTION_PAGES).items():
+        blocks = " ".join(body for _, _, body, _ in fenced_blocks("alis", [address]))
+        for name in names:
+            used = re.search(r"(^|[\s=(])" + re.escape(name) + r"[\s(]", blocks)
+            if not used and name not in NOT_READ:
+                missing.append(name)
+    assert not missing, "functions with no example on their page: {0}".format(missing)
+    found = directives("alis-function", FUNCTION_PAGES)
+    for name, says in NOT_READ.items():
+        page = next(a for a, names in found.items() if name in names)
+        assert says in page_path(page).read_text(encoding="utf-8"), name

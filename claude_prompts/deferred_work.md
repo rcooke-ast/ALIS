@@ -88,7 +88,9 @@ correctness first, then what users need next, then effort; RJC orders the work.
     `.mod` panel.
 15. Command search (F10).
 16. Reproducing an imported fit (S28).
-17. Solar abundances in `atomic.ecsv`, replacing the two hard-coded copies (§7.3).
+17. Solar abundances in `atomic.ecsv`, replacing the two hard-coded copies (§7.3);
+    then a table of the elements and their isotopes, on the Atomic data page and in
+    the GUI's Help menu (RJC, Documentation Stage 4).
     This changes no behaviour.
 18. A systematics module of the user's own, as dedicated development if a user
     needs one (§2.3). It was removed in Documentation Stage 3 (DQ3.3); the built-in
@@ -165,11 +167,12 @@ correctness first, then what users need next, then effort; RJC orders the work.
 - **Planned:** in `documentation_stage0.md` (D87), Documentation Stages 1–5. The
   plan's queries (DQ.1–DQ.19) are answered. Documentation Stage 1 (the skeleton)
   closed on 2026-11-27, and Stage 2 (`documentation_stage2.md`, Getting started and
-  the GUI) on 2026-11-28. Stage 3 (`documentation_stage3.md`, Fitting with ALIS)
-  has DQ3.1–DQ3.4 answered (`iterate model`, a systematics module of the user's
-  own and three unused settings are removed, in its Task 3.1), and DQ3.5. Each
-  stage is built on its own branch. Stages 1 and 2 were previewed through a pull
-  request into `alis_v2`; Stage 3 is merged straight into it (RJC).
+  the GUI) on 2026-11-28, and Stage 3 (`documentation_stage3.md`, Fitting with ALIS;
+  `iterate model`, a systematics module of the user's own and three unused settings
+  removed) on 2026-11-29. Stage 4 (`documentation_stage4.md`, the reference made
+  from the code) has DQ4.1–DQ4.4 answered, each the lean (a). Each stage is built
+  on its own branch. Stages 1 and 2 were previewed through a pull request into `alis_v2`;
+  from Stage 3, a stage is merged straight into it (RJC).
   `CONTRIBUTING.md` is in Documentation Stage 5.
 
 ### 1.3 YAML/TOML model files (Stage 5.1)
@@ -527,6 +530,12 @@ Stage 6), where `Q6.n` is a query in `claude_prompts/dashboard_stage6.md`. §7.8
 - **Where:** Q4.18 in `dashboard_stage4.md`; the "Line IDs" design of Stage 4.
 - **To finish:** the values in the ECSV (with their source), `check_atomic_table`
   checking them, and `lines.SOLAR` replaced by the column.
+- **With it** (RJC, Documentation Stage 4's DQ4.4 response, 2026-11-29): a table of
+  each element, its dominant isotope, and the isotopes the atomic table has for it,
+  so that users understand the atomic data better:
+  - in the documentation, on the Atomic data page (`user/reference/atomic-data.md`);
+  - in the GUI, under the Help menu, **View atomic data…** (dashboard Stage 15's item
+    17, the dialog of the atomic data).
 
 ### 7.4 A stacked spectrum of a transition
 - **What:** combine the data of one transition from every dataset (resampled onto one

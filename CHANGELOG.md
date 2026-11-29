@@ -9,6 +9,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- The documentation's reference, made from ALIS in every build (Documentation Stage
+  4): Model functions (an index and five pages by kind), Settings, Command line and
+  Upgrading from ALIS v1. The site's extension (`doc/source/_ext/alisdoc.py`) has
+  four directives, which draw each function's parameters and keywords, each
+  section's settings, the renamed and removed settings, and each command's options
+  from the code; tests fail when ALIS has a function, setting or option that no page
+  shows.
+- `make_parser()` in `alis/scripts/run_alis.py` and `alis/scripts/dashboard.py`,
+  which returns each command's parser without parsing a command line; `parser()` is
+  `make_parser().parse_args()` (Documentation Stage 4).
 - The documentation's build, for readthedocs (`alis-fitting.readthedocs.io`):
   the site's sources in `doc/source/`, written in Markdown (MyST) with the furo
   theme; `.readthedocs.yaml`, which builds it as HTML and fails on a warning; and
@@ -362,6 +372,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   rather than stopping.
 
 ### Changed
+- The help of `run datadirc` says that its folder is taken from the folder `run_alis`
+  runs in, and that of `out convtest` that any value writes `<model>.convY` or
+  `.convN` and `<model>.mod.out.conv` (Documentation Stage 4).
 - The `docs` extra installs `sphinx`, `furo` and `myst-parser`, in place of
   `sphinx-rtd-theme` (Documentation Stage 1).
 - `pyproject.toml` gives the licence as setuptools now reads it, an SPDX expression

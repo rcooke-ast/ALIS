@@ -372,3 +372,20 @@ def test_a_bundle_is_run_by_the_bundle_runner(monkeypatch):
     )
     run_alis.main(run_alis.parser(["project.model", "-p", "0"]))
     assert calls == ["project.model"]
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [["fit.mod"], ["-q", "--set", "run ncpus 2", "fit.mod"], ["--pack", "a.mod"]],
+)
+def test_the_parser_is_the_one_make_parser_builds(argv):
+    # Documentation Stage 4 (DQ4.1): the Command line page reads make_parser()
+    assert vars(run_alis.make_parser().parse_args(argv)) == vars(run_alis.parser(argv))
+
+
+def test_alis_parser_is_the_one_make_parser_builds():
+    from alis.scripts import dashboard
+
+    assert dashboard.parser([]).path is None
+    assert dashboard.parser(["p.model"]).path == "p.model"
+    assert vars(dashboard.make_parser().parse_args(["p.model"])) == {"path": "p.model"}

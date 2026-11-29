@@ -64,7 +64,9 @@ class RunConfig(_DictLike):
     atomic: str = _s(
         "atomic.ecsv", "The atomic data file (one shipped with ALIS, or a path)."
     )
-    datadirc: str = _s("", "The folder of the data files, relative to the model.")
+    datadirc: str = _s(
+        "", "The folder of the data files, from the folder run_alis runs in."
+    )
     modname: str = _s(
         "model.mod", "The model file's name; ALIS sets it when the model is run."
     )
@@ -237,7 +239,11 @@ class OutConfig(_DictLike):
     overwrite: bool = _s(False, "Overwrite output files without asking.")
     verbose: int = _s(2, "What ALIS prints: 0 warnings, 1 progress, 2 everything.")
     covar: str = _s("", "Write the covariance matrix to this file (empty: none).")
-    convtest: str = _s("", "Write the convergence check's results to this file.")
+    # Any value: the empty .convY or .convN shows in a listing whether the check
+    # converged (RJC, Documentation Stage 4, DQ4.2)
+    convtest: str = _s(
+        "", "Any value: write <model>.convY (converged) or .convN, and .mod.out.conv."
+    )
     # Stage 3.2: write the post-fit quality report
     report: bool = _s(True, "Write the fit-quality report (.report).")
     # Stage 3.2: flag a region if it deviates > this many sigma
