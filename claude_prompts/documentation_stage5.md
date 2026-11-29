@@ -12,9 +12,14 @@
 > - the release's checks: linkcheck, the screenshots made again, and a pass of the
 >   whole site.
 >
-> Its changes to ALIS: the unused `reletter` argument of `parout` and of
-> `save.print_model` and `save.modlines` is removed (Stage 4's DQ4.3 (a)), and, if
-> DQ5.1 says so, the name ALIS takes on PyPI. ALIS's messages are not changed (DQ.15).
+> Its changes to ALIS, both in Task 5.2:
+> - the unused `reletter` argument of `parout` and of `save.print_model` and
+>   `save.modlines` is removed (Stage 4's DQ4.3 (a));
+> - the package is named `alis-fitting`, the name it will have on PyPI (DQ5.1 (b)).
+>   The import name and the commands stay `alis` and `run_alis`, and the two messages
+>   that name the extras take the new name.
+>
+> Otherwise, ALIS's messages are not changed (DQ.15).
 >
 > The rules of `documentation_stage0.md` hold: "How the pages are written" for every
 > page, and "How each stage runs" for the stage. Those include the GUI and Ryan Cooke
@@ -42,6 +47,38 @@ the API pages (Task 5.4). Several model functions' docstrings are another's (Sta
 log); the API pages document `base.py` and `user.py` alone among the functions, so
 they do not show them.*
 
+*Prompt 1 (2026-11-29) applied RJC's responses, logged in
+`logs/documentation_stage5_log.md`:*
+- *DQ5.1 (b): ALIS goes on PyPI as `alis-fitting`.*
+  - *Task 5.2 renames the package and its two messages, so that the batches run
+    once for the stage's changes to ALIS.*
+  - *Task 5.5 writes the install line into Installing, Your first fit and the
+    README.*
+  - *Task 5.7 checks that the package builds and installs.*
+  - *RJC uploads it at the release, the merge into `master`. That merge is also when
+    readthedocs first builds a public version, so no public page shows the line
+    before it works.*
+- *DQ5.2: one figure, `metal_line_abs`'s. The synthetic examples show how a model is
+  written in a `.mod` file, and keep the tests passing. RJC will provide complete,
+  realistic examples later (`deferred_work.md` §1.6).*
+- *DQ5.3 (a): [Unreleased] is rewritten as 2.0.0's entry, for users. Later stages
+  add to it in the same form (a rule of Task 5.6).*
+
+*Found while reading the code for these, each logged:*
+- *the `reletter` argument is in nine function modules, not ten (DQ4.3 named nine);*
+- *`2.0.0.dev0` was never tagged or released (the repository's one tag is
+  `Release`). Its CHANGELOG entry therefore folds into 2.0.0's, and its links, to a
+  tag that does not exist, are removed;*
+- *a wheel holds the package alone, not `examples/`, so a user who installs from
+  PyPI gets the examples from the repository;*
+- *`MANIFEST.in` names four paths that no longer exist (`setup.cfg`, `cextern`,
+  `licenses`, `scripts`);*
+- *`alis-fitting` is free on PyPI (2026-11-29).*
+
+*CI's macOS `gui` job crashed on the merge's push, and passed on the branch's push of
+the same tree. DQ5.4 asks what to do about it. No code was changed. Task 5.1 does
+not depend on DQ5.4's answer, and can start once RJC agrees.*
+
 ## RJC first
 
 Stage 4 closes with its merge into `alis_v2` (a4ca4e3, pushed). Then, before Task 5.1:
@@ -53,16 +90,32 @@ Stage 4 closes with its merge into `alis_v2` (a4ca4e3, pushed). Then, before Tas
 Prompt 1 checks that `alis_v2`'s hidden version built the merge of Stage 4, and that
 CI passed on it.
 
+*Checked (Prompt 1, 2026-11-29):*
+- *`alis_v2_doc_stage5` is at 91c1696, this document's commit. Its parent is
+  e41d8d5, Stage 4's close, whose tree is `alis_v2`'s: 92f936d, Stage 4's second
+  merge, which brought e41d8d5 in. `alis_v2_backup` is at 92f936d.*
+- *readthedocs build 36246406 of `alis_v2`, at 92f936d: success. All 36 pages answer
+  on the hidden version.*
+- *CI run 46295485271, the push of 92f936d: seven of the eight jobs passed. The
+  macOS `gui` job crashed: exit code 138, a bus error, after 10.3 minutes. The
+  branch's run 46295454525, at e41d8d5 with the same tree, passed every job, the
+  macOS `gui` job included (16.7 minutes). So the crash is intermittent, like
+  dashboard Stage 8's (Q8.12). DQ5.4 asks what to do about it.*
+
 ## Design
 
 ### How the stage is built
 
-- **The order.** Examples first (5.1), since the Developer guide links them; the
-  Developer guide in two parts (5.2, 5.3), the first with the stage's one change to
-  how ALIS's code reads (the `reletter` argument), so that its batches and the
-  regression harness run once; `CONTRIBUTING.md`, API and Changelog (5.4); the README
-  (5.5); the rules for later stages (5.6); the release's checks (5.7); the review of
-  the whole site (5.8) and the close (5.9).
+- **The order.**
+  - Examples first (5.1), since the Developer guide links them.
+  - The Developer guide in two parts (5.2, 5.3). The first comes with the stage's two
+    changes to ALIS's code (the `reletter` argument, and the package's name), so that
+    the batches and the regression harness run once for both.
+  - `CONTRIBUTING.md`, API and Changelog (5.4).
+  - The README and the install line (5.5).
+  - The rules for later stages (5.6).
+  - The release's checks (5.7).
+  - The review of the whole site (5.8), and the close (5.9).
 - **The code is the authority**, as in Stages 3 and 4; each page's `% Sources:` names
   what it was written from.
 - **Users and developers apart** (DQ.14's response): the Developer guide is its own
@@ -74,13 +127,29 @@ CI passed on it.
 
 ### The pages
 
-**`user/fitting/examples.md` — Examples.** A table of the 22 shipped examples
-(`examples/*/`): what each shows, and the functions it uses (read from its model);
-then, for each, its purpose, its fit's model included from `examples/`
-(`{literalinclude}`, so that it is the harness's own), and how to run it
-(`cd examples/<name>/model`, `run_alis fit_spectra.mod`, with its
-`generate_spectra.mod` where it has one). A figure for a few (DQ5.2), made by
-`doc/source/screenshots.py` from each example's fit.
+**`user/fitting/examples.md` — Examples.**
+- **What the examples are for** (DQ5.2's response): each example fits a synthetic
+  spectrum that ALIS made, so that a user can see how a model is written in a `.mod`
+  file. That they are also the regression harness's cases belongs on the Tests page.
+- **The table** of the 22 shipped examples (`examples/*/`): what each shows, and the
+  functions it uses.
+  - It is drawn by a fifth directive of `alisdoc.py`, `alis-examples`, which reads
+    each example's models in every build. The directive's content gives each
+    example's line of what it shows.
+  - So a new example needs only its line and its section; `test_docs.py` fails until
+    it has them (the rule of Task 5.6).
+- **Each example's section:**
+  - its purpose;
+  - each of its fit models, included from `examples/` (`{literalinclude}`, so that it
+    is the harness's own): 26 fits in all, since `metal_line_abs` has three and
+    `emission_line_ratio`, `spline` and `splineabs` two each. `generate` has its
+    generate model alone;
+  - how to run it: `cd examples/<name>/model`, then `run_alis` on its generate model,
+    where it has one, then on its fit model. The generate model writes the data
+    again: `data/` already holds them.
+- **One figure, `metal_line_abs`'s** (DQ5.2): drawn by `doc/source/screenshots.py`
+  from the example's own fit, with the plot ALIS writes for it. The Introduction keeps
+  its figure, which is of Your first fit's project in the GUI.
 
 **The Developer guide, part 1 (Task 5.2):**
 - **`developer/organisation.md` — How ALIS is organised:** the package's modules (a
@@ -90,11 +159,23 @@ then, for each, its purpose, its fit's model included from `examples/`
   interface (the attributes the tables of Model functions read, `call_CPU`,
   `parin`, `set_vars`, `parout`, `load`), `user.py` as the template, registering a
   function (`base.call`), and its tests; checked against the `new-alfunc` skill.
-  With it, the `reletter` argument is removed from `parout` (ten modules) and from
-  `save.print_model` and `save.modlines` (DQ4.3 (a)).
 - **`developer/gpu.md` — GPU kernels:** `gpu.py`, `gpu_dispatch.py` and
   `voigt_gpu.py`; `call_GPU`; the backends and `gputhresh`; testing a kernel against
   the CPU (the `port-to-gpu` and `gpu-benchmark` skills).
+- **The stage's two changes to ALIS:**
+  - **The `reletter` argument** (DQ4.3 (a)) is removed from `parout`, with the
+    branches it guards. It is in nine function modules: `base`, `voigt`,
+    `polynomial`, `spline`, `splineabs`, `shift`, `phionxs`, `multivfwhm` and
+    `lsfspline`. It also goes from `save.print_model` and `save.modlines`.
+  - **The package's name, `alis-fitting`** (DQ5.1 (b)), goes in `pyproject.toml`'s
+    `name`. The two messages that name the extras take it:
+    `pip install "alis-fitting[gui]"` (`scripts/dashboard.py`, and its test in
+    `test_dashboard_qt_foundation.py`) and `pip install "alis-fitting[gpu]"`
+    (`gpu.py`, and its module docstring).
+  - The import name, the commands (`alis`, `run_alis`) and the readthedocs project
+    stay as they are. No code reads the distribution's name (no `importlib.metadata`).
+  - A developer's install from a clone is made again: `pip uninstall alis`, then
+    `pip install -e .` with the extras. Contributing says so.
 
 **The Developer guide, part 2 (Task 5.3):**
 - **`developer/gui.md` — The GUI's code:** that it is `alis/dashboard/` (said once),
@@ -116,11 +197,27 @@ then, for each, its purpose, its fit's model included from `examples/`
   `bundle.py`, `dashboard/project.py` and `history.py`), with no warning. A hook in
   `alisdoc.py` (`autodoc-process-docstring`) drops each docstring's "Generated by …"
   line, so that no page shows "RJC" (DQ1.4 (a)).
-- **Changelog** includes `CHANGELOG.md`, its [Unreleased] section written for the
-  release as DQ5.3 decides: the GUI by name, and no design stages or query numbers.
+- **Changelog** includes `CHANGELOG.md`, its [Unreleased] section rewritten as 2.0.0's
+  entry, for users (DQ5.3 (a)):
+  - what is new, what changed, what was fixed and what was removed, since v1;
+  - the GUI by name, with no design stages or query numbers. The stage-by-stage text
+    stays in git's history and the design logs;
+  - `[2.0.0.dev0]`'s entry folds into it, since that version was never tagged or
+    released. Its links, which point to a tag that does not exist, are removed;
+  - it keeps the heading [Unreleased] until RJC tags `v2.0.0`. It then becomes
+    [2.0.0], with its date ("After the documentation"). Until then, dashboard Stage 15
+    adds to it in the same form.
 
-**`README.md` (Task 5.5):** short: what ALIS is, the site's link, the install line,
-and citing ALIS, as About ALIS does.
+**`README.md` and the install line (Task 5.5):**
+- **The README** is short: what ALIS is, the site's link, the install line, and
+  citing ALIS, as About ALIS does.
+- **Installing:** `pip install "alis-fitting[gui]"` first. Then the examples, which
+  Your first fit uses: they are in ALIS's repository, from a clone or GitHub's
+  download, since a wheel holds the package alone. The page also says not to install
+  `alis`, which is another project's.
+- **Updating:** `pip install --upgrade "alis-fitting[gui]"`.
+- **Your first fit** takes the examples from the repository, as Installing says.
+- **Installing from a clone** is in the Developer guide (Contributing).
 
 ### The rules for later stages (Task 5.6; DQ.10)
 
@@ -129,8 +226,11 @@ them:
 - the task just before the review updates the site's pages that the stage's changes
   touch, and the site builds with no warning after every task (Q15.3 (a));
 - every text a user sees says "GUI" and "Ryan Cooke";
-- a page's tables come from the code (Stage 4's directives), so a new function,
-  setting or option needs only its prose; `test_docs.py` fails until it has it;
+- a page's tables come from the code (Stage 4's directives, and Examples'), so a new
+  function, setting, option or example needs only its prose; `test_docs.py` fails
+  until it has it;
+- the CHANGELOG's [Unreleased] is written for users, as DQ5.3 decided: what is new,
+  changed, fixed or removed, the GUI by name, and no stage or query numbers;
 - the notes of Model functions on dashboard Stage 15's items 12–14, and `thar`'s, go
   when Stage 15 fixes them.
 
@@ -141,13 +241,24 @@ them:
 - the screenshots made again by `screenshots.py`, and compared with the committed
   ones;
 - a pass of all 36 pages against "How the pages are written";
-- DQ5.1's answer: if ALIS goes on PyPI, Installing gains the line, and the two
-  messages that name the extras (`scripts/dashboard.py`, `gpu.py`) take the name.
+- **the package, as PyPI will have it** (DQ5.1 (b)), in a scratch venv:
+  - `python -m build` makes `alis-fitting`'s sdist and wheel with no warning;
+  - `twine check` passes on both;
+  - the wheel holds `alis/data/`;
+  - installed in a clean venv, away from the clone, the wheel runs `run_alis` on a
+    copy of an example. Without the `gui` extra, `alis` prints its message with the
+    new name.
+- `MANIFEST.in` loses the four paths that no longer exist, so that the sdist builds
+  with no warning.
 
 ### What stays as it is
 
-- ALIS's messages (DQ.15), and how ALIS runs: the stage removes an argument that no
-  caller passes, and the harness checks that no output changes.
+- ALIS's messages (DQ.15), but for the two that name the extras (DQ5.1).
+- How ALIS runs: the stage removes an argument that no caller passes, and the harness
+  checks that no output changes.
+- The import name `alis`, the commands `alis` and `run_alis`, and the version
+  (`2.0.0.dev0`, until RJC's release).
+- The upload to PyPI, which RJC makes at the release ("After the documentation").
 - The v1.0 manual (DQ.11).
 - Dashboard Stage 15's items, which come after the documentation.
 
@@ -160,17 +271,25 @@ them:
 > - `tests/test_docs.py` passes;
 > - pre-commit passes on the task's Python files (never on untracked `context/`).
 >
-> Task 5.2 changes ALIS's code (the `reletter` argument), so it runs the `unit` and
-> `gui` batches, also under CI's versions, and the regression harness's `fast` batch
-> from the repository. The batches run again at the close.
+> Task 5.2 changes ALIS's code (the `reletter` argument and the package's name), so
+> it runs the `unit` and `gui` batches, also under CI's versions, and the regression
+> harness's `fast` batch from the repository. The batches run again at the close.
 
 **5.1 — Examples.**
-- **Check:** every example in `examples/` has its entry, and its included model is
-  the one the harness runs; each command on the page runs on a scratch copy.
+- **Check:**
+  - every example in `examples/` has its entry, and `test_docs.py` fails when one is
+    missing;
+  - every harness case's model is included, from the file the harness runs;
+  - each command on the page runs on a scratch copy;
+  - `metal_line_abs`'s figure is drawn by `screenshots.py`, and is one of its
+    `SHOTS`.
 
-**5.2 — The Developer guide, part 1 (and the `reletter` argument).**
-- **Check:** Adding a model function agrees with the `new-alfunc` skill; with the
-  argument removed, the batches pass and the `fast` batch moves no case.
+**5.2 — The Developer guide, part 1, and the stage's changes to ALIS.**
+- **Check:**
+  - Adding a model function agrees with the `new-alfunc` skill;
+  - with the argument removed and the package renamed, the batches pass and the
+    `fast` batch moves no case;
+  - no text in `alis/` or `tests/` names `alis[gui]` or `alis[gpu]`.
 
 **5.3 — The Developer guide, part 2.**
 - **Check:** each batch and job the Tests page names is `pytest.ini`'s and
@@ -178,16 +297,20 @@ them:
 
 **5.4 — `CONTRIBUTING.md`, API and Changelog.**
 - **Check:** the API pages build with no warning, and none shows "RJC"; the Changelog
-  page shows the CHANGELOG as DQ5.3 decides.
+  page shows 2.0.0's entry, with no stage or query number, and no "dashboard" outside
+  a code path.
 
-**5.5 — The README.**
+**5.5 — The README and the install line.**
+- **Check:** the README, Installing and Your first fit give `alis-fitting` as the
+  name to install, and the clone only for the examples and for developers.
 
 **5.6 — The rules for later stages.**
 - **Check:** the template and `dashboard_stage15.md` state them.
 
 **5.7 — The release's checks.**
 - **Check:** linkcheck's report, each broken link logged; the screenshots' comparison;
-  the pass of the 36 pages, each finding fixed or logged.
+  the pass of the 36 pages, each finding fixed or logged; the package built, checked
+  and run from its wheel in a clean venv.
 
 **5.8 — The review.** At the end of Task 5.7, Claude asks RJC to commit, merge the
 branch into `alis_v2` and push it. Then a claude.ai page, in Stage 4's style, reviews
@@ -199,13 +322,17 @@ answered or applied before the close.
 - The stage's checks: the site builds with no warning, here and on the hidden version;
   no page has a `% Written in:` line; `test_docs.py` passes; linkcheck passes; the
   API pages show no "RJC"; the rule is in the template; the `unit` and `gui` batches
-  pass.
+  pass; `alis-fitting` builds, and its wheel runs.
 - CI passes on every job of the review point's push.
 - The log has the stage's counts, and the documentation's (all five stages).
 
-RJC then merges the close into `alis_v2`. Dashboard Stage 15 comes next (Q15.3 (a)),
-and at the merge of `alis_v2` into `master`, readthedocs builds `latest` and each
-release's tag ("After the documentation", `documentation_stage0.md`).
+RJC then merges the close into `alis_v2`. Dashboard Stage 15 comes next (Q15.3 (a)).
+At the merge of `alis_v2` into `master`, RJC releases 2.0.0 ("After the
+documentation", `documentation_stage0.md`):
+- the version in `alis/__init__.py`, and the CHANGELOG's [2.0.0] with its date;
+- the tag `v2.0.0`;
+- `alis-fitting` uploaded to PyPI;
+- readthedocs builds `latest`, and each release's tag.
 
 ## Skills to use for this stage
 
@@ -251,6 +378,17 @@ Installing keeps the clone.
 
 **Response:** I agree with (b). ALIS will be on PyPI as `alis-fitting`, the name of the readthedocs project, so that the site and the package share it. The import name will stay `alis`. The Installing page and the two messages that name the extras will take this name.
 
+*Applied (Prompt 1):*
+- *Task 5.2 names the package `alis-fitting` (`pyproject.toml`), with the two messages
+  and their test, so that the batches run once for the stage's changes to ALIS.*
+- *Task 5.5 gives the install line on Installing, Your first fit and the README, with
+  the examples taken from the repository, which no wheel holds.*
+- *Task 5.7 builds the package, checks it, and runs its wheel in a clean venv.*
+- *RJC uploads it at the release, the merge into `master`. That is when readthedocs
+  first builds a public version (`latest` is not built yet, and `alis_v2` is hidden),
+  so no public page shows the line before it works. `alis-fitting` was free on PyPI
+  on 2026-11-29.*
+
 **DQ5.2 — The Examples page's figures** (DQ.7: a figure for a few examples only).
 - **(a)** Three: `metal_line_abs` (absorption, with Your first fit's figure kept for
   Introduction), `emission_line_ratio` (emission lines) and `lsf_multigauss` (a
@@ -263,6 +401,13 @@ My lean: (a). One figure per kind of fit shows what the examples are for, and ea
 one is a few kB; 22 would be a page of figures that the models already describe.
 
 **Response:** For now, just show `metal_line_abs`. No further examples are required at this stage. Eventually, I will provide several more complete (and realistic) examples. The fake data examples are just so that users can see how the models are created and what they lok like in the .mod format. They are also there to make sure that the tests continue to pass. I will provide more realistic examples in the future, and so let's save that for deferred work. For now, let's just show `metal_line_abs` as the example figure.
+
+*Applied (Prompt 1):*
+- *Examples draws one figure, of `metal_line_abs`'s own fit.*
+- *Its opening says what the synthetic examples are for: how a model is written in a
+  `.mod` file. Their part in the tests is on the Tests page, in the Developer guide.*
+- *`deferred_work.md` gains §1.6, the complete, realistic examples that RJC will
+  provide, each with its entry and figure on Examples (medium priority, item 29).*
 
 **DQ5.3 — The CHANGELOG for the release.** Its [Unreleased] section holds about 420
 lines, written stage by stage, with the GUI's stages and query numbers. The plan has
@@ -278,7 +423,55 @@ keep the history of how it was made.
 
 **Response:** I agree with lean (a).
 
+*Applied (Prompt 1):*
+- *Task 5.4 rewrites [Unreleased] as 2.0.0's entry. `[2.0.0.dev0]`'s entry folds into
+  it, since that version was never tagged or released, and its links to the missing
+  tag are removed.*
+- *The section keeps its heading until RJC tags `v2.0.0` at the release.*
+- *Task 5.6's rules say that later stages add to it in the same form.*
+
+*DQ5.4 raised by Claude on 2026-11-29 (Prompt 1), from the check of CI on Stage 4's
+merge.*
+
+**DQ5.4 — The macOS `gui` job crashed again.** On the push of Stage 4's merge
+(92f936d, run 46295485271), every job passed but the macOS `gui` job.
+- It stopped in "Run the window tests" with exit code 138, a bus error (SIGBUS): the
+  test process crashed, rather than a test failing.
+- It ran 10.3 minutes, where a full pass takes about 17, so it crashed partway
+  through the batch.
+- The same tree passed every job twice:
+  - at a4ca4e3 (run 46265203813);
+  - at e41d8d5, on the branch's push a minute before the merge's (run 46295454525,
+    the macOS `gui` job in 16.7 minutes).
+- CI installed the same versions each time: PySide6 6.12.0, pyqtgraph 0.14.0,
+  pytest 9.2.0 and pytest-qt 4.5.0, none newer since October.
+
+It looks like the crash of dashboard Stage 8's Q8.12. That was a bus error in
+pyqtgraph's painting on macOS, and it did not reproduce on this Mac, even with CI's
+versions. Your answer then was to watch for it, and to look further if it came back.
+A job's log needs a GitHub login, so Claude cannot see which test crashed this time.
+- **(a)** Save the failed job's log, then re-run it.
+  - Save the log as `context/misc/GitHub_gui_macos-latest_py313_doc5.txt`, a new name
+    that keeps Stage 8's log.
+  - Re-run it with GitHub's "Re-run failed jobs".
+  - The crash goes to dashboard Stage 15, the next stage that changes the GUI's code,
+    as an item with this log and Q8.12's remedies. Those are a diagnostic job, or
+    each test file in its own process on macOS, so that a crash fails one file and
+    names it.
+  - This stage changes no GUI code. Its close counts a re-run that passes, and logs
+    each crash.
+- **(b)** Look into it now, in a task before 5.1, from the saved log. If it does not
+  reproduce here, the macOS `gui` job runs each test file in its own process.
+- **(c)** Re-run it, and watch for it again, as in Stage 8.
+
+My lean: (a). The log is the one new fact since Stage 8, and the right place to act
+on it is the stage that changes the GUI's code. This stage changes no GUI code, so
+the crash does not hold it up.
+
+**Response:** I have re-run the job to see if it now passes. I don't think we need to look into it now. Instead, if it fails again, we should resolve the issue in dashboard Stage 15, which is the next stage that changes the GUI's code. If the run fails, I will store the log and let you know where this file is located.
+
 ## Prompts
 
 > RJC will be responsible for writing this section.
 1. Please read my responses to your queries, the ALIS code base, and the dashboard development (their design documents and logs) and the documentation prepared so far (their design documents and logs). If anything is unclear, ask in the Queries section, and I will respond; when everything is clear, please update this document to reflect any changes to the design document based on my responses. Please let me know when you are ready to proceed with the next steps of the documentation development in this stage.
+2. I have responded to DQ5.4. Please review this response and if you have more questions, please write these in the Queries section and I will respond before proceeding. Otherwise, if everything is clear, please execute the tasks in order. There is no need to stop between tasks unless you encounter an issue that requires clarification (in which case, please ask the question in the Queries section) or if the context reaches 75% or more.

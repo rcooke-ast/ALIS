@@ -82,6 +82,10 @@ correctness first, then what users need next, then effort; RJC orders the work.
     is that of COS G130M at 1309 Å whatever the line names, and a model loaded again
     starts each line from the last line's keywords. Offered to dashboard Stage 15
     (its items 12–14, Q15.4–Q15.6).
+29. **Complete, realistic examples** (§1.6; RJC, Documentation Stage 5's DQ5.2):
+    several fits of real-looking data, which RJC will provide, each with its entry
+    and figure on the Examples page. The synthetic examples stay, to show how a
+    model is written and to keep the tests passing.
 
 ### Low priority
 14. The link editor and its templates (S15). Links can already be typed in the
@@ -171,7 +175,9 @@ correctness first, then what users need next, then effort; RJC orders the work.
   `iterate model`, a systematics module of the user's own and three unused settings
   removed) on 2026-11-29, and Stage 4 (`documentation_stage4.md`, the reference made
   from the code) the same day. Stage 5 (`documentation_stage5.md`, Examples, the
-  Developer guide and the release) waits for the answers to DQ5.1–DQ5.3. Each stage
+  Developer guide and the release) has its answers to DQ5.1–DQ5.3 (2026-11-29): ALIS
+  goes on PyPI as `alis-fitting` at the release, Examples draws one figure (realistic
+  examples are §1.6), and the CHANGELOG is rewritten for users. Each stage
   is built on its own branch. Stages 1 and 2 were previewed through a pull request into `alis_v2`;
   from Stage 3, a stage is merged straight into it (RJC).
   `CONTRIBUTING.md` is in Documentation Stage 5.
@@ -286,6 +292,24 @@ correctness first, then what users need next, then effort; RJC orders the work.
 - **To finish:** `minimisation_stage0.md`, the series' design document: measure the
   sensitivity first (the sweep in N above, on every harness case), then choose and
   prototype the techniques, each against the cases where a better minimum is known.
+
+### 1.6 Complete, realistic examples (Documentation Stage 5, DQ5.2)
+- **What:** several complete examples of real-looking fits, beside the 22 synthetic
+  ones in `examples/`, each with its entry and its figure on the documentation's
+  Examples page (`doc/source/user/fitting/examples.md`).
+- **Why deferred:** RJC, DQ5.2's response (2026-11-29). The synthetic examples are
+  there so that a user can see how a model is written in a `.mod` file, and so that
+  the tests keep passing. The realistic examples, which RJC will provide, come
+  later. Until then the page draws one figure, `metal_line_abs`'s.
+- **Where:** `documentation_stage5.md`, DQ5.2 and its response;
+  `documentation_stage0.md`, DQ.7 (no example from `context/`).
+- **To finish:**
+  - each example goes in `examples/`, with its data and its models;
+  - its entry goes on Examples: its line in the `alis-examples` directive and its
+    section, without which `test_docs.py` fails;
+  - its figure is drawn by `doc/source/screenshots.py`;
+  - if it has a `.mod.out.reference`, it becomes a regression case, timed into its
+    batch by the harness.
 
 ---
 
