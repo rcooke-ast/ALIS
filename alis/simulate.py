@@ -298,30 +298,12 @@ def sim_systematics(slf, p0new, parinfo, ntxt, edgearr):
                 # Don't make any systematic corrections to these spectra
                 msgs.warn("Not applying any systematic corrections to file:"+msgs.newline()+slf._snipnames[sp][sn],verbose=slf._argflag['out']['verbose'])
                 newfluxfull, newfluefull = np.copy(slf._fluxfull[sp][ll:lu]), np.copy(slf._fluefull[sp][ll:lu])
-            elif slf._datopt['systmodule'][sp][sn] == 'default' or slf._datopt['systmodule'][sp][sn] == 'continuumpoly':
-                # The default systematics routine --- fit a polynomial to the continuum
-                newfluxfull, newfluefull = syst_continuumpoly(slf._wavefull[sp][ll:lu], slf._fluxfull[sp][ll:lu], slf._fluefull[sp][ll:lu], slf._systfull[sp][ll:lu], edgearr[sp][sn], slf._snipnames[sp][sn], verbose=slf._argflag['out']['verbose'])
-            #elif slf._datopt['systmodule'][sp][sn] == other built-in function:
             else:
-                # If the routine isn't built-in, it must be user-defined
-                # Get the identifier text
-                if ',' in slf._datopt['systmodule'][sp][sn]:
-                    filename, idtxt = slf._datopt['systmodule'][sp][sn].split(',')
-                else:
-                    filename, idtxt = slf._datopt['systmodule'][sp][sn], 'systmodule'
-                path, file = os.path.split(filename)
-                name, ext = os.path.splitext(file)
-                # Set the import loader
-                try:
-                    from ihooks import BasicModuleLoader as srcloader
-                except ImportError:
-                    msgs.error("Cannot call user-defined function without 'ihooks' module installed." + msgs.newline() +
-                               "Install ihooks to continue (note: ihooks is currently only supported in python 2.*)")
-                impload = srcloader()
-                modu = impload.find_module_in_dir(name, path)
-                if not modu: msgs.error("Could not import {0:s}".format(name))
-                usrsystmod = impload.load_module(name, modu)
-                newfluxfull, newfluefull = usrsystmod.loader(idtxt, slf._wavefull[sp][ll:lu], slf._fluxfull[sp][ll:lu], slf._fluefull[sp][ll:lu], slf._systfull[sp][ll:lu], edgearr[sp][sn], slf._snipnames[sp][sn])
+                # The built-in systematics routine, continuumpoly (or default), which
+                # fits a polynomial to the continuum. load_data and check_argflag
+                # refuse any other: a module of the user's own was removed in
+                # Documentation Stage 3 (DQ3.3).
+                newfluxfull, newfluefull = syst_continuumpoly(slf._wavefull[sp][ll:lu], slf._fluxfull[sp][ll:lu], slf._fluefull[sp][ll:lu], slf._systfull[sp][ll:lu], edgearr[sp][sn], slf._snipnames[sp][sn], verbose=slf._argflag['out']['verbose'])
             # Assign the adjusted data to the slf class (and multiply by the user-specified continuum).
             slf._fluxfull[sp][ll:lu], slf._fluefull[sp][ll:lu] = copy.deepcopy(newfluxfull)*slf._contfull[sp][ll:lu], copy.deepcopy(newfluefull)*slf._contfull[sp][ll:lu]
             # Make the appropriate changes to the fitted spectral region

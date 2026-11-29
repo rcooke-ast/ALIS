@@ -176,8 +176,8 @@ def test_the_plan_is_built_once_and_reused():
 
 def test_a_different_snip_layout_rebuilds_the_plan():
     # The plotting and simulation paths evaluate different position lists, and
-    # the iterate path reloads the model outright; a stale plan would silently
-    # evaluate the wrong components.
+    # sim repeat reloads the model outright; a stale plan would silently evaluate
+    # the wrong components.
     model = _Model([("em", "legendre", "A"), ("ab", "voigt", "A")], nsnip=1)
     first = model_eval.model_plan(model, model.pos)
     wider = [np.arange(4)]

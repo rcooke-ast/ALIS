@@ -205,8 +205,8 @@ def model_plan(state, pos):
     """The cached :func:`build_model_plan` for this fit, built on first use.
 
     Rebuilt if the snip layout does not match, so a caller that evaluates a
-    different set of positions -- or a model reloaded by the ``iterate`` path
-    -- cannot be served a stale plan. ``getattr``/``setattr`` rather than the
+    different set of positions -- or a model reloaded by ``sim repeat`` --
+    cannot be served a stale plan. ``getattr``/``setattr`` rather than the
     field directly, because ``state`` is a ``ClassMain`` on the plotting and
     simulation paths, not only a :class:`FitState`.
 
@@ -296,7 +296,7 @@ def model_func(state, x, p, pos, ddpid=None, getemab=False, output=0, compcache=
     # discarded on the per-call copy.copy(state), and once that copy is dropped
     # (Task 4.0) it must not mutate the shared influence table. Callers set _pinfl
     # explicitly before evaluating (main.load_par_influence for the fit; the sim
-    # and iterate paths set it after loading their model).
+    # paths set it after loading their model).
 #		print ddpid, state._pinfl
 #		if ddpid is not None and state._qanytied:
 #			p = load.load_tied(p, state._ptied, infl=state._pinfl)

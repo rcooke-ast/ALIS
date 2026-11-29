@@ -90,7 +90,9 @@ correctness first, then what users need next, then effort; RJC orders the work.
 16. Reproducing an imported fit (S28).
 17. Solar abundances in `atomic.ecsv`, replacing the two hard-coded copies (§7.3).
     This changes no behaviour.
-18. Deciding whether to keep `systmodule=`, which nobody uses (§2.3).
+18. A systematics module of the user's own, as dedicated development if a user
+    needs one (§2.3). It was removed in Documentation Stage 3 (DQ3.3); the built-in
+    `continuumpoly` stays.
 19. Whether `msgs.bug` should stop the fit (§3.4).
 20. The black/isort reformat and the remaining lint rules, then the black badge on
     the README (§4.1, §4.2, §6).
@@ -164,8 +166,10 @@ correctness first, then what users need next, then effort; RJC orders the work.
   plan's queries (DQ.1–DQ.19) are answered. Documentation Stage 1 (the skeleton)
   closed on 2026-11-27, and Stage 2 (`documentation_stage2.md`, Getting started and
   the GUI) on 2026-11-28. Stage 3 (`documentation_stage3.md`, Fitting with ALIS)
-  waits for the answers to its queries, DQ3.1 and DQ3.2. Each stage is built on its
-  own branch, previewed through its pull request into `alis_v2`.
+  has DQ3.1–DQ3.4 answered (`iterate model`, a systematics module of the user's
+  own and three unused settings are removed, in its Task 3.1), and DQ3.5. Each
+  stage is built on its own branch. Stages 1 and 2 were previewed through a pull
+  request into `alis_v2`; Stage 3 is merged straight into it (RJC).
   `CONTRIBUTING.md` is in Documentation Stage 5.
 
 ### 1.3 YAML/TOML model files (Stage 5.1)
@@ -310,7 +314,7 @@ correctness first, then what users need next, then effort; RJC orders the work.
   user has it set, delete outright, no deprecation warning. The need it served
   is better served by Stage 5.3's standalone matplotlib scripts.
 
-### 2.3 `systmodule=` — revived, but on probation
+### 2.3 `systmodule=` — a module of the user's own removed (Documentation Stage 3)
 - **State:** the user systematics-module hook called `imp.load_source`, and
   `imp` was removed from the standard library in Python 3.12 while ALIS targets
   3.13 — so it raised `NameError`, a bare `except` swallowed it, and the user was
@@ -319,6 +323,16 @@ correctness first, then what users need next, then effort; RJC orders the work.
 - **Open question:** RJC, Q6.17 — "revisit in the future to make sure it is still
   worthwhile supporting". Every `systmodule=` line in the repository is commented
   out (two DH context models), so nobody is using it.
+- **Found in Documentation Stage 3** (Prompt 1, 2026-11-28): only the check was
+  revived. `simulate.sim_systematics` still imports a user's module with `ihooks`,
+  so a run with one stops at the first realisation's systematics ("Cannot call
+  user-defined function without 'ihooks' module installed"). The built-in
+  `continuumpoly` runs. RJC (DQ3.3, Prompt 2): removed, in Documentation Stage 3's
+  Task 3.1; if a user needs one, it is dedicated development (item 18).
+- **Done** (Task 3.1, 2026-11-28): `systmodule=` and `sim systmodule` take
+  `continuumpoly`, `default` or `none`, and refuse anything else, with the reason,
+  when the model is read. `load.import_user_module`, `check_argflag`'s import and
+  `sim_systematics`' branch for a module are gone (`tests/test_removed_settings.py`).
 
 ### 2.4 `examples/brokenpowerlaw` — excluded from the fixed-parameter gate
 
@@ -454,8 +468,8 @@ Stage 15 (its candidate 5).*
 - **The `plotscript` `DH` layouts for one and two datasets** are unit-tested
   against RJC's Q5.9/Q5.11 descriptions but have never been run on real data
   (stage 5 log, Task 5.3).
-- **`systmodule=`** has one unit test (Stage 6.5) and no end-to-end coverage;
-  no model in the repository uses it.
+- **`sim systematics`** with `continuumpoly` has no test: it was run by hand in
+  Documentation Stage 3 (Tasks 3.1 and 3.5). A module of the user's own was removed.
 - **GPU coverage** is 40 tests and skips structurally where there is no CUDA
   device; `context/` fits are not run in CI at all.
 
@@ -716,8 +730,8 @@ with Q15.4–Q15.6).*
   is loaded: every `lsf` buffer is worked out for COS G130M at 1309 Å
   (`examples/lsf_hst` is STIS E140H). Its evaluation is right. Fixing it moves
   `examples/lsf_hst`'s loaded pixels, so its reference.
-- **A model loaded again** on the same instances (`sim repeat`, `iterate model`;
-  `main.py`) starts each line from the keywords of the last line evaluated
+- **A model loaded again** on the same instances (`sim repeat`; `main.py`; `iterate
+  model`, which met it too, was removed in Documentation Stage 3) starts each line from the keywords of the last line evaluated
   (`_keywd = mkey[i]`), in any function's loader, `base.Base`'s included. A fix gives
   every load fresh defaults in `load.call_function_load`.
 - **Where:** `alis/functions/apod.py`, `alis/functions/lsf.py`, `alis/load.py`

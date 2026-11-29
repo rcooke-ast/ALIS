@@ -30,7 +30,7 @@ reason as its tooltip, when the fit could not run:
 | there is no snip, or no component | cut a snip on the Regions tab; add a component on the Components tab |
 | a starting value is outside its limits | type a value inside them, or change the limits, on the card |
 | no parameter is free, or more are free than there are fitted pixels | free a parameter, or fit more pixels |
-| a setting or a data line runs from the command line only (simulations, or a file read from disk) | File → Export…, Everything run_alis needs, then run `run_alis` in that folder |
+| a setting or a data line runs from the command line only ([simulations](../fitting/simulations.md), or a file read from disk) | File → Export…, Everything run_alis needs, then run `run_alis` in that folder |
 
 The check also notes what is worth a look, and Run goes ahead:
 
@@ -44,7 +44,7 @@ The check also notes what is worth a look, and Run goes ahead:
 | pixels are fitted twice | merge the snips, or keep the pixels in one ([Regions](regions.md#pixels-fitted-twice)) |
 | the fit regions changed after the components were made | check the components |
 | a fit opened from a `.mod` file keeps lines that should share a parameter | the notice on the Components tab offers the fix |
-| a data line records too few sub-pixels for its lines (from a `.mod.out`) | a right-click on the note, Work them out again, removes the record |
+| a data line records too few [sub-pixels](../fitting/running.md#the-sub-pixels) for its lines (from a `.mod.out`) | a right-click on the note, Work them out again, removes the record |
 | the CPUs leave none of this computer's | ALIS fits with one; change the CPUs in the Run box or your preferences |
 
 ## Inspect
@@ -128,7 +128,8 @@ model of *run*, which puts its model and snips back, as one step.
 
 ## Check a fit
 
-- **Convergence check…** runs the fit with ALIS's own convergence check. Fit
+- **Convergence check…** runs the fit with ALIS's own
+  [convergence check](../fitting/simulations.md#the-convergence-check). Fit
   statistics then says whether it converged.
 - **Random restarts…** opens Random restarts of *run*, which fits the model again
   from starts drawn about the run's best fit, from its covariance. Set the number of
