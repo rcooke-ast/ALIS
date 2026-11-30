@@ -5,25 +5,33 @@ how to check that it works.
 
 ## Install
 
-ALIS needs Python 3.13 or newer. Clone its repository, and install it with pip,
-with the GUI:
+ALIS needs Python 3.13 or newer. Install it with pip, with the GUI:
+
+```
+pip install "alis-fitting[gui]"
+```
+
+pip installs what ALIS needs (numpy, scipy, astropy and matplotlib) with it.
+`alis-fitting` is ALIS's name on PyPI; its commands are `alis` and `run_alis`. The
+package called `alis` on PyPI is another project's, so do not `pip install alis`.
+
+## The examples
+
+The examples, which [Your first fit](first-fit.md) and [Examples](../fitting/examples.md)
+use, are in ALIS's repository, in its folder `examples/`, not in what pip installs.
+Clone the repository:
 
 ```
 git clone https://github.com/rcooke-ast/ALIS.git
-cd ALIS
-pip install ".[gui]"
 ```
 
-pip installs what ALIS needs (numpy, scipy, astropy and matplotlib) with it. The
-clone also holds the examples, which [Your first fit](first-fit.md) uses.
-
-ALIS is not on PyPI: the package called `alis` there is another project's, so do not
-`pip install alis`.
+or, without git, press **Code**, then **Download ZIP**, on
+[its page on GitHub](https://github.com/rcooke-ast/ALIS), and unzip it.
 
 ## Extras
 
 An extra adds what one part of ALIS needs. Name each extra you want inside the
-brackets, separated by commas, as in `pip install ".[gui,gpu]"`.
+brackets, separated by commas, as in `pip install "alis-fitting[gui,gpu]"`.
 
 | Extra | For | Installs |
 |---|---|---|
@@ -36,7 +44,8 @@ driver and toolkit.
 The `lsf` model function, which reads a spectrograph's line spread function, needs
 linetools, which is installed on its own: `pip install linetools`.
 
-The extras for changing ALIS (`dev`, `gui-test` and `docs`) are described in the
+Installing ALIS from its repository, to change it, and the extras for that (`dev`,
+`gui-test` and `docs`), are described in the
 [Developer guide](../../developer/contributing.md).
 
 ## Check the install
@@ -47,7 +56,8 @@ The extras for changing ALIS (`dev`, `gui-test` and `docs`) are described in the
 alis
 ```
 
-`run_alis` fits the example of Your first fit, from the clone's folder:
+`run_alis` fits the example of Your first fit, from the folder of the repository you
+cloned or downloaded:
 
 ```
 cd examples/metal_line_abs/model
@@ -60,14 +70,16 @@ beside the model file, among them `fit_spectra.mod.out`, the best-fitting model,
 
 ## Update
 
-In the clone's folder, fetch the new version, and install it again:
+Install the new version over the old:
 
 ```
-git pull
-pip install ".[gui]"
+pip install --upgrade "alis-fitting[gui]"
 ```
 
-% Sources: pyproject.toml (Python, the dependencies and the extras);
-% alis/scripts/dashboard.py and alis/scripts/run_alis.py (the commands);
+In a clone of the repository, `git pull` brings its examples up to date too.
+
+% Sources: pyproject.toml (Python, the package's name, the dependencies and the
+% extras); alis/scripts/dashboard.py and alis/scripts/run_alis.py (the commands);
 % alis/gpu.py (CUDA); alis/functions/lsf.py (linetools); the run-example skill (the
-% check). doc/installing.rst, which described v1, was removed.
+% check); the repository's examples/, which the wheel does not hold. doc/installing.rst,
+% which described v1, was removed.

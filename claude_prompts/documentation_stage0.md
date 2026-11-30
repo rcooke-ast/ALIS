@@ -153,6 +153,15 @@ directives, and the completeness tests. Stage 5's document,
 goes on PyPI, and under which name (DQ5.1), which examples have a figure (DQ5.2),
 and how the CHANGELOG is written for the release (DQ5.3).*
 
+*Stage 5's Prompt 1 (2026-11-29) applied RJC's responses. Stage 5 and "After the
+documentation" below follow:*
+- *ALIS goes on PyPI as `alis-fitting` (DQ5.1 (b)). Stage 5 renames the package and
+  gives the install line, and RJC uploads it at the release.*
+- *Examples draws one figure, `metal_line_abs`'s (DQ5.2). RJC will provide
+  realistic examples later (`deferred_work.md` §1.6).*
+- *The CHANGELOG's [Unreleased] is rewritten as 2.0.0's entry, for users (DQ5.3
+  (a)).*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)
@@ -982,7 +991,10 @@ written where every later stage reads it.
    on PyPI, and under which name, since `alis` there is another project's
    (`documentation_stage2.md`, DQ2.1). If it does, Installing gains the line, and
    the two messages that name the extras (`scripts/dashboard.py`, `gpu.py`) take
-   the name.
+   the name. *Decided (Stage 5's DQ5.1 (b)): `alis-fitting`. Stage 5 renames the
+   package, gives the install line, and checks that the package builds and runs
+   from its wheel. The examples come from the repository. The upload is RJC's, at
+   the release.*
 8. **The review** of the whole site, on its pull request's preview.
 9. **The close.**
 
@@ -1007,6 +1019,11 @@ written where every later stage reads it.
   link opens (`documentation_stage2.md`, DQ2.2 (a)). An automation rule on
   readthedocs activates each new tag of that form. `alis_v2`'s hidden version is then deactivated, as is any stage's
   version still active.
+- **The release** (Stage 5's DQ5.1 and DQ5.3), with the merge:
+  - `alis/__init__.py`'s version becomes `2.0.0`;
+  - the CHANGELOG's [Unreleased] becomes [2.0.0], with its date;
+  - the tag `v2.0.0` is made;
+  - RJC uploads `alis-fitting` 2.0.0 to PyPI.
 
 ## Skills to use
 

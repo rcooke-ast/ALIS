@@ -238,7 +238,7 @@ def save_modelfits(slf):
         return fnames
 
 
-def print_model(params, mp, errs=None, reletter=False, blind=False, getlines=False, verbose=2, funcarray=[None,None,None]):
+def print_model(params, mp, errs=None, blind=False, getlines=False, verbose=2, funcarray=[None,None,None]):
     function=funcarray[0]
     funccall=funcarray[1]
     funcinst=funcarray[2]
@@ -711,7 +711,7 @@ def save_covar(slf, covar):
     return
 
 
-def modlines(slf, params, mp, reletter=False, blind=False, verbose=2):
+def modlines(slf, params, mp, blind=False, verbose=2):
     level=0
     linesarr = []
     donezl=[]

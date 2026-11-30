@@ -7,19 +7,19 @@ The example's spectrum, `OI_SiII.dat`, holds two absorption lines at redshift 0:
 1302 and Si II 1304. It was made by ALIS itself, with log N(O I) = 14.0, log N(Si II)
 = 13.0, b = 5 km/s, T = 8000 K, a resolution of 7 km/s FWHM, and noise for a
 signal-to-noise of 20. The fit should find those values again, within its errors.
-You need ALIS with the GUI, and the clone of its repository
-([Installing](installing.md)).
+You need ALIS with the GUI, and its examples, from its repository
+([Installing](installing.md#the-examples)).
 
 ## In the GUI
 
 ### 1. A new project
 
 Run `alis`, and press **New project…**. Give the project a name, `first_fit`, and a
-folder. Press **Add spectra (ascii)…** and choose the clone's
-`examples/metal_line_abs/data/OI_SiII.dat`. ALIS guesses its columns: the first
-three are Wavelength, Flux and Error, but the fourth is the model the spectrum was
-made from, not a continuum, so set it to Ignore. Set the FWHM to 7 km/s, press
-**Add**, type 0 as the Primary z, and press **Create**.
+folder. Press **Add spectra (ascii)…** and choose
+`examples/metal_line_abs/data/OI_SiII.dat`, in the repository's folder. ALIS guesses
+its columns: the first three are Wavelength, Flux and Error, but the fourth is the
+model the spectrum was made from, not a continuum, so set it to Ignore. Set the FWHM
+to 7 km/s, press **Add**, type 0 as the Primary z, and press **Create**.
 
 ```{image} /_static/screenshots/first-fit-new-project.png
 :alt: The New project dialog, filled in: the name first_fit, its folder, the spectrum OI_SiII.dat at 7 km/s, and the primary redshift 0.

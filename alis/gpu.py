@@ -1,7 +1,7 @@
 """GPU backend detection and device selection (Stage 4.1).
 
 ALIS runs on the CPU by default. GPU support is an optional install extra
-(``pip install alis[gpu]``), which pulls in ``numba``; the CUDA toolkit itself
+(``pip install alis-fitting[gpu]``), which pulls in ``numba``; the CUDA toolkit itself
 must come from the user's own driver/toolkit installation -- it is not
 pip-installed by the extra.
 
@@ -54,7 +54,7 @@ def _probe():
     try:
         from numba import cuda
     except ImportError:
-        _PROBE = (0, "numba is not installed (pip install 'alis[gpu]')")
+        _PROBE = (0, "numba is not installed (pip install 'alis-fitting[gpu]')")
         return _PROBE
     try:
         if not cuda.is_available():

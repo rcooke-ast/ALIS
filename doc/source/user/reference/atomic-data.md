@@ -75,10 +75,10 @@ ALIS still reads a table in the old VOTable form (`.xml`), with a warning:
              transitions to the shipped atomic.ecsv
 ```
 
-To convert one, from the clone of ALIS:
+To convert one, run the script that the warning names, which comes with ALIS:
 
 ```console
-python alis/data/convert_xmlFormat_to_ecsvFormat.py mine.xml mine.ecsv
+python -m alis.data.convert_xmlFormat_to_ecsvFormat mine.xml mine.ecsv
 ```
 
 The converter checks the new table against the old one, value by value, and lists

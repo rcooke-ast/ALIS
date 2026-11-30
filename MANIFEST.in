@@ -1,19 +1,9 @@
-include README.md
-#include CHANGES.rst
-
-include setup.cfg
-
-recursive-include *.pyx *.c *.pxd
-recursive-include doc/source *
-recursive-include licenses *
-recursive-include cextern *
-recursive-include scripts *
+# What the source distribution holds beside the package, its licence and
+# pyproject.toml, which it holds anyway (Documentation Stage 5): the shipped
+# documents, and the documentation's sources. Every line matches a file, so that
+# the build warns of nothing.
+include README.md CHANGELOG.md CONTRIBUTING.md CITATION.cff
+recursive-include doc/source *.md *.py *.png *.json
 
 prune build
 prune doc/_build
-
-#recursive-include astropy_helpers *
-#exclude astropy_helpers/.git
-#exclude astropy_helpers/.gitignore
-
-global-exclude *.pyc *.o
