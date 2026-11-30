@@ -79,6 +79,21 @@ they do not show them.*
 the same tree. DQ5.4 asks what to do about it. No code was changed. Task 5.1 does
 not depend on DQ5.4's answer, and can start once RJC agrees.*
 
+*Prompt 2 (2026-11-29/30), logged in `logs/documentation_stage5_log.md`:*
+- *DQ5.4: RJC re-ran the job, and it passed; CI passed on every job of the branch's
+  push too. Nothing goes to dashboard Stage 15.*
+- *Tasks 5.1–5.7 built: Examples, with its directive `alis-examples` and its figure;
+  the Developer guide's nine pages, `CONTRIBUTING.md` and the CHANGELOG for users;
+  the `reletter` argument removed and the package named `alis-fitting`; the README
+  and the install line; the rules for later stages; and the release's checks
+  (linkcheck, the screenshots, the pass of the 36 pages, and the package built,
+  checked and run from its wheel).*
+- *Found, and followed as the code has it: the template of a model function is
+  `gaussian.py` (`user.py` registers functions of one's own); the API pages' hook
+  runs ahead of napoleon, and shows docstrings of the older form as written;
+  `MANIFEST.in` had a malformed line besides the four missing paths.*
+- *No query is open. Task 5.8 waits for RJC's commit, merge into `alis_v2` and push.*
+
 ## RJC first
 
 Stage 4 closes with its merge into `alis_v2` (a4ca4e3, pushed). Then, before Task 5.1:
@@ -157,8 +172,10 @@ CI passed on it.
   the outputs (the call sequence that WF §4 had, written again from `main.py`).
 - **`developer/model-functions.md` — Adding a model function:** `base.Base`'s
   interface (the attributes the tables of Model functions read, `call_CPU`,
-  `parin`, `set_vars`, `parout`, `load`), `user.py` as the template, registering a
-  function (`base.call`), and its tests; checked against the `new-alfunc` skill.
+  `parin`, `set_vars`, `parout`, `load`), `gaussian.py` as the template (*built so,
+  Prompt 2: `user.py` registers functions of one's own, and is described as that*),
+  registering a function (`base.call`), and its tests; checked against the
+  `new-alfunc` skill.
 - **`developer/gpu.md` — GPU kernels:** `gpu.py`, `gpu_dispatch.py` and
   `voigt_gpu.py`; `call_GPU`; the backends and `gputhresh`; testing a kernel against
   the CPU (the `port-to-gpu` and `gpu-benchmark` skills).
@@ -170,8 +187,8 @@ CI passed on it.
   - **The package's name, `alis-fitting`** (DQ5.1 (b)), goes in `pyproject.toml`'s
     `name`. The two messages that name the extras take it:
     `pip install "alis-fitting[gui]"` (`scripts/dashboard.py`, and its test in
-    `test_dashboard_qt_foundation.py`) and `pip install "alis-fitting[gpu]"`
-    (`gpu.py`, and its module docstring).
+    `test_dashboard_qt_foundation.py`) and `pip install 'alis-fitting[gpu]'`
+    (`gpu.py`, which keeps its single quotes, and its module docstring).
   - The import name, the commands (`alis`, `run_alis`) and the readthedocs project
     stay as they are. No code reads the distribution's name (no `importlib.metadata`).
   - A developer's install from a clone is made again: `pip uninstall alis`, then
@@ -469,6 +486,15 @@ on it is the stage that changes the GUI's code. This stage changes no GUI code, 
 the crash does not hold it up.
 
 **Response:** I have re-run the job to see if it now passes. I don't think we need to look into it now. Instead, if it fails again, we should resolve the issue in dashboard Stage 15, which is the next stage that changes the GUI's code. If the run fails, I will store the log and let you know where this file is located.
+
+*Applied (Prompt 2, 2026-11-29):*
+- *The re-run passed: run 46295485271's macOS `gui` job, attempt 2, in 27 minutes.
+  Every job of the run has now passed.*
+- *CI on the branch's push of this document (c413b6e, run 46314805532) passed every
+  job, the macOS `gui` job in 22 minutes.*
+- *So nothing goes to dashboard Stage 15 for now. If the crash comes back at this
+  stage's close, its log goes in `context/misc/` and the crash goes to Stage 15, as
+  RJC said.*
 
 ## Prompts
 

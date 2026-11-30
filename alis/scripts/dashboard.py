@@ -19,7 +19,7 @@ import sys
 INSTALL = (
     'The ALIS GUI needs the optional "gui" extra (PySide6, qtpy and'
     " pyqtgraph). Install it with:\n"
-    '    pip install "alis[gui]"'
+    '    pip install "alis-fitting[gui]"'
 )
 
 

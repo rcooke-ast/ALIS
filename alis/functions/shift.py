@@ -927,7 +927,7 @@ class polyshift(base.Base) :
         elif getinfl: return params, parinf
         else: return params
 
-    def parout(self, params, mp, istart, level, errs=None, reletter=False, conv=None):
+    def parout(self, params, mp, istart, level, errs=None, conv=None):
         """
         Convert the parameter list to the input form for
         printing to screen or output to a file.
@@ -936,9 +936,6 @@ class polyshift(base.Base) :
         mp       : modpass, which includes details of all models
         istart   : Model number
         errs     : List of all parameter errors.
-        reletter : Set to true if you want to reletter the tied
-                   and fixed parameters (a will be used for the
-                   first parameter, b is used for the second...)
         --------------------------------------------------------
         Nothing should be changed here when writing a new function.
         --------------------------------------------------------
@@ -977,24 +974,14 @@ class polyshift(base.Base) :
             elif mp['mkey'][istart]['input'][parid[ipid]] == 1: pretxt = ""   # Parameter is given as input, without parid
             else: pretxt = parid[ipid]+"="                                    # Parameter is given as input, with parid
             if mp['mtie'][istart][i] >= 0:
-                if reletter:
-                    newfmt=pretxt+self.gtoef(params[mp['tpar'][mp['mtie'][istart][i]][1]],self._svfmt[parid[ipid]]+'{1:c}')
-                    outstring.append( (newfmt).format(blindoffset+params[mp['tpar'][mp['mtie'][istart][i]][1]],97+mp['mtie'][istart][i]-32*mp['mfix'][istart][1]) )
-                    if conv is None:
-                        errstring.append( (newfmt).format(errors[mp['tpar'][mp['mtie'][istart][i]][1]],97+mp['mtie'][istart][i]-32*mp['mfix'][istart][1]) )
-                    else:
-                        if params[mp['tpar'][mp['mtie'][istart][i]][1]] < conv: cvtxt = "CONVERGED"
-                        else: cvtxt = "!!!!!!!!!"
-                        errstring.append( ('--{0:s}--{1:c}    ').format(cvtxt,97+mp['mtie'][istart][i]-32*mp['mfix'][istart][1]) )
+                newfmt=pretxt+self.gtoef(params[mp['tpar'][mp['mtie'][istart][i]][1]],self._svfmt[parid[ipid]]+'{1:s}')
+                outstring.append( (newfmt).format(blindoffset+params[mp['tpar'][mp['mtie'][istart][i]][1]],mp['tpar'][mp['mtie'][istart][i]][0]) )
+                if conv is None:
+                    errstring.append( (newfmt).format(errors[mp['tpar'][mp['mtie'][istart][i]][1]],mp['tpar'][mp['mtie'][istart][i]][0]) )
                 else:
-                    newfmt=pretxt+self.gtoef(params[mp['tpar'][mp['mtie'][istart][i]][1]],self._svfmt[parid[ipid]]+'{1:s}')
-                    outstring.append( (newfmt).format(blindoffset+params[mp['tpar'][mp['mtie'][istart][i]][1]],mp['tpar'][mp['mtie'][istart][i]][0]) )
-                    if conv is None:
-                        errstring.append( (newfmt).format(errors[mp['tpar'][mp['mtie'][istart][i]][1]],mp['tpar'][mp['mtie'][istart][i]][0]) )
-                    else:
-                        if params[mp['tpar'][mp['mtie'][istart][i]][1]] < conv: cvtxt = "CONVERGED"
-                        else: cvtxt = "!!!!!!!!!"
-                        errstring.append( ('--{0:s}--{1:s}    ').format(cvtxt,mp['tpar'][mp['mtie'][istart][i]][0]) )
+                    if params[mp['tpar'][mp['mtie'][istart][i]][1]] < conv: cvtxt = "CONVERGED"
+                    else: cvtxt = "!!!!!!!!!"
+                    errstring.append( ('--{0:s}--{1:s}    ').format(cvtxt,mp['tpar'][mp['mtie'][istart][i]][0]) )
                 add -= 1
             else:
                 if havtie != 2:
@@ -1005,24 +992,14 @@ class polyshift(base.Base) :
                                 havtie=1
                                 break
                     if mp['tpar'][tienum][1] == level+levadd:
-                        if reletter:
-                            newfmt=pretxt+self.gtoef(params[level+levadd],self._svfmt[parid[i]]+'{1:c}')
-                            outstring.append( (newfmt).format(blindoffset+params[level+levadd],97+tienum-32*mp['mfix'][istart][1]) )
-                            if conv is None:
-                                errstring.append( (newfmt).format(errors[level+levadd],97+tienum-32*mp['mfix'][istart][1]) )
-                            else:
-                                if params[level+levadd] < conv: cvtxt = "CONVERGED"
-                                else: cvtxt = "!!!!!!!!!"
-                                errstring.append( ('--{0:s}--{1:c}    ').format(cvtxt,97+tienum-32*mp['mfix'][istart][1]) )
+                        newfmt=pretxt+self.gtoef(params[level+levadd],self._svfmt[parid[i]]+'{1:s}')
+                        outstring.append( (newfmt).format(blindoffset+params[level+levadd],mp['tpar'][tienum][0]) )
+                        if conv is None:
+                            errstring.append( (newfmt).format(errors[level+levadd],mp['tpar'][tienum][0]) )
                         else:
-                            newfmt=pretxt+self.gtoef(params[level+levadd],self._svfmt[parid[i]]+'{1:s}')
-                            outstring.append( (newfmt).format(blindoffset+params[level+levadd],mp['tpar'][tienum][0]) )
-                            if conv is None:
-                                errstring.append( (newfmt).format(errors[level+levadd],mp['tpar'][tienum][0]) )
-                            else:
-                                if params[level+levadd] < conv: cvtxt = "CONVERGED"
-                                else: cvtxt = "!!!!!!!!!"
-                                errstring.append( ('--{0:s}--{1:s}    ').format(cvtxt,mp['tpar'][tienum][0]) )
+                            if params[level+levadd] < conv: cvtxt = "CONVERGED"
+                            else: cvtxt = "!!!!!!!!!"
+                            errstring.append( ('--{0:s}--{1:s}    ').format(cvtxt,mp['tpar'][tienum][0]) )
                         tienum += 1
                         if tienum == len(mp['tpar']): havtie = 2 # Stop searching for 1st instance of tied param
                     else:

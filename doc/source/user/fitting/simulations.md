@@ -38,7 +38,7 @@ out fits True
 
 The file has four columns: the wavelength, the flux, the error and the model without
 noise. With `generate peaksnr` 0, there is no noise, and the model is in the fourth
-column alone: `examples/generate` makes such a file.
+column alone: [`examples/generate`](examples.md#generate) makes such a file.
 
 ## Is the fit the best one?
 
@@ -83,7 +83,7 @@ fit's `.mod.out` to draw them about its best fit.
 ### A start drawn at random
 
 The `random` function draws a parameter's start afresh on each run, and a link gives
-it to the model. In `examples/random`, the ratio of Si II to O I starts anywhere
+it to the model. In [`examples/random`](examples.md#random), the ratio of Si II to O I starts anywhere
 between −2 and 0:
 
 ```alis

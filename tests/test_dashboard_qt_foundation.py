@@ -137,7 +137,7 @@ def test_without_qt_it_says_how_to_install_the_gui_extra(args):
     ).format(hide)
     out = run(code, *args)
     assert out.returncode == 1
-    assert 'pip install "alis[gui]"' in out.stderr
+    assert 'pip install "alis-fitting[gui]"' in out.stderr
     assert "Traceback" not in out.stderr
 
 

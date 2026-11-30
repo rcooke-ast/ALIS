@@ -5,7 +5,10 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "alis"
+# The name on PyPI, whose "alis" is another project's (Documentation Stage 5,
+# DQ5.1 (b)); the package is imported as alis, and its commands are alis and
+# run_alis
+name = "alis-fitting"
 dynamic = ["version"]
 description = "ALIS: Absorption LIne Software for model fitting of spectroscopic data"
 readme = "README.md"

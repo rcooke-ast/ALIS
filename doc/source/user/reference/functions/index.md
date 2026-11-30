@@ -74,6 +74,10 @@ keywords, with their defaults.
 | `variable` | A parameter that links use | [Parameters](parameters.md) |
 | `random` | A parameter whose start is drawn at random | [Parameters](parameters.md) |
 
+A function that ALIS does not have can be added to it: see
+[Adding a model function](../../../developer/model-functions.md), in the Developer
+guide.
+
 ## Keywords every function has
 
 | Keyword | What it does |
