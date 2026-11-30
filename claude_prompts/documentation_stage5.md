@@ -94,6 +94,14 @@ not depend on DQ5.4's answer, and can start once RJC agrees.*
   `MANIFEST.in` had a malformed line besides the four missing paths.*
 - *No query is open. Task 5.8 waits for RJC's commit, merge into `alis_v2` and push.*
 
+*The close (2026-11-30, asked for by RJC after Prompt 2), logged in
+`logs/documentation_stage5_log.md`: RJC merged the stage into `alis_v2` (d860739)
+and pushed it; readthedocs built it (36260959) and CI passed every job. Task 5.8's
+review page is published, and Task 5.9's checks pass, here and on the hidden
+version. Documentation Stage 5 is closed, and with it the documentation's five
+stages. Next: RJC merges the close into `alis_v2`; then the release ("After the
+documentation", `documentation_stage0.md`) and dashboard Stage 15.*
+
 ## RJC first
 
 Stage 4 closes with its merge into `alis_v2` (a4ca4e3, pushed). Then, before Task 5.1:

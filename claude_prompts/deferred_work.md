@@ -40,9 +40,10 @@ correctness first, then what users need next, then effort; RJC orders the work.
    just this example. *Dashboard Stage 14 (Q14.13): the mismatch was the
    sub-pixels; `brokenpowerlaw` and `tophat` are back in the gate. Left: confirming
    the minimiser's stopping paths (Stage 15's candidate 1).*
-4. **Sphinx/ReadTheDocs documentation and `CONTRIBUTING.md`** (§1.2). This was
-   deferred until v2.0.0 is ready to release, which is now the next milestone.
-   `doc/tex_files/` is out of date.
+4. **Sphinx/ReadTheDocs documentation and `CONTRIBUTING.md`** (§1.2): **done** in
+   Documentation Stages 1–5 (closed 2026-11-30). The site's 36 pages are written, on
+   `alis_v2`'s hidden version until the release; `doc/tex_files/` is kept for
+   reference only (DQ.10, DQ.11).
 
 25. **Local minima, and how sensitive a fit is to its sub-pixels** (§1.5; added at
     dashboard Stage 14, Q14.10's response): RJC's "even bigger issue". With
@@ -180,7 +181,13 @@ correctness first, then what users need next, then effort; RJC orders the work.
   examples are §1.6), and the CHANGELOG is rewritten for users. Each stage
   is built on its own branch. Stages 1 and 2 were previewed through a pull request into `alis_v2`;
   from Stage 3, a stage is merged straight into it (RJC).
-  `CONTRIBUTING.md` is in Documentation Stage 5.
+- **Done** (Documentation Stage 5, closed 2026-11-30): Examples and the Developer
+  guide written, so all 36 pages are; `CONTRIBUTING.md` at the root, included on the
+  site; the CHANGELOG's [Unreleased] rewritten as 2.0.0's entry; the package named
+  `alis-fitting`, built and run from its wheel. What is left is the release itself,
+  RJC's, at the merge into `master` (`documentation_stage0.md`, "After the
+  documentation"), and the rule that keeps the site in step, in
+  `dashboard_stageX.md`.
 
 ### 1.3 YAML/TOML model files (Stage 5.1)
 - **What:** a second model-file format alongside `.mod`.
