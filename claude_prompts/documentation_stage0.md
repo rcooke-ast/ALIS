@@ -162,6 +162,13 @@ documentation" below follow:*
 - *The CHANGELOG's [Unreleased] is rewritten as 2.0.0's entry, for users (DQ5.3
   (a)).*
 
+*Stage 5's close (2026-11-30, asked for by RJC after Prompt 2) closed the plan's five
+stages: all 36 pages are written, the CHANGELOG is 2.0.0's entry for users,
+`CONTRIBUTING.md` and the README are written, the package is named `alis-fitting`, and
+the rules for later stages are in `dashboard_stageX.md` and `dashboard_stage15.md`.
+What is left is "After the documentation", below: the release, which is RJC's, and
+dashboard Stage 15.*
+
 ## What exists
 
 ### The v1.0 manual (`doc/tex_files/`)
